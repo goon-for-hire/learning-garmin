@@ -28,7 +28,7 @@ function parseReps(text as String) as Number {
 
 (:test)
 function koan28a_exceptions(logger as Logger) as Boolean {
-    Test.assertEqual(parseReps("8"), FILL_ME_IN);
+    Test.assertEqual(parseReps("8"), 8);
     return true;
 }
 
@@ -45,7 +45,7 @@ function koan28b_exceptions(logger as Logger) as Boolean {
     } finally {
         logger.debug("finally always runs");
     }
-    Test.assert(sameText(message, FILL_ME_IN));
+    Test.assert(sameText(message, "not a rep count: eight"));
     return true;
 }
 
@@ -61,7 +61,7 @@ function koan29a_weakReferences(logger as Logger) as Boolean {
     // strong reference disappears. A weak reference doesn't count.
     var strong = new Barbell() as Barbell?;
     var ref = (strong as Barbell).weak();
-    Test.assertEqual(ref.stillAlive(), FILL_ME_IN);
+    Test.assertEqual(ref.stillAlive(), true);
     return true;
 }
 
@@ -73,7 +73,7 @@ function koan29b_weakReferences(logger as Logger) as Boolean {
     var ref = (strong as Barbell).weak();
 
     strong = null;   // the only strong reference is gone, so the object is freed here
-    Test.assertEqual(ref.stillAlive(), FILL_ME_IN);
+    Test.assertEqual(ref.stillAlive(), false);
     return true;
 }
 
@@ -85,6 +85,6 @@ function koan29c_weakReferences(logger as Logger) as Boolean {
     var ref = (strong as Barbell).weak();
 
     strong = null;   // the only strong reference is gone, so the object is freed here
-    assertEqualOrNull(ref.get(), FILL_ME_IN);
+    assertEqualOrNull(ref.get(), null);
     return true;
 }
