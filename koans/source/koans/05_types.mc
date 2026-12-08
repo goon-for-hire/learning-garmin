@@ -14,18 +14,29 @@ function firstLongerThan(names as Array<String>, min as Number) as String? {
 }
 
 (:test)
-function koan24_nullAndNarrowing(logger as Logger) as Boolean {
+function koan24a_nullAndNarrowing(logger as Logger) as Boolean {
     var lifts = ["row", "squat", "deadlift"] as Array<String>;
-    Test.assert(sameText(firstLongerThan(lifts, 4), FILL_ME_IN));
-    Test.assertEqual(firstLongerThan(lifts, 10), FILL_ME_IN);
+    Test.assert(sameText(firstLongerThan(lifts, 4), "squat"));
+    return true;
+}
 
+(:test)
+function koan24b_nullAndNarrowing(logger as Logger) as Boolean {
+    var lifts = ["row", "squat", "deadlift"] as Array<String>;
+    assertEqualOrNull(firstLongerThan(lifts, 10), null);
+    return true;
+}
+
+(:test)
+function koan24c_nullAndNarrowing(logger as Logger) as Boolean {
+    var lifts = ["row", "squat", "deadlift"] as Array<String>;
     var found = firstLongerThan(lifts, 6);
     var length = 0;
     if (found != null) {
         // In this branch the checker knows found is a String, not String or Null.
         length = found.length();
     }
-    Test.assertEqual(length, FILL_ME_IN);
+    Test.assertEqual(length, 8);
     return true;
 }
 
@@ -61,7 +72,7 @@ function describeAll(items as Array<Describable>) as String {
 function koan25_interfaces(logger as Logger) as Boolean {
     // Plank and Dip share no base class. They fit Describable by their shape.
     var items = [new Plank(), new Dip()] as Array<Describable>;
-    Test.assert(sameText(describeAll(items), FILL_ME_IN));
+    Test.assert(sameText(describeAll(items), "plank, dip"));
     return true;
 }
 
@@ -71,7 +82,7 @@ function koan26_casts(logger as Logger) as Boolean {
     // "as" only changes what the checker believes; nothing verifies it at runtime.
     var raw = { "reps" => 8, "kg" => 60.5 } as Dictionary<String, Number or Float>;
     var reps = raw["reps"] as Number;
-    Test.assertEqual(reps + 1, FILL_ME_IN);
+    Test.assertEqual(reps + 1, 9);
     return true;
 }
 
@@ -92,6 +103,6 @@ function notify(callback as Method(reps as Number) as Void, reps as Number) as V
 function koan27_typedCallbacks(logger as Logger) as Boolean {
     var recorder = new SetRecorder();
     notify(recorder.method(:onSet), 7);
-    Test.assertEqual(recorder.last, FILL_ME_IN);
+    Test.assertEqual(recorder.last, 7);
     return true;
 }

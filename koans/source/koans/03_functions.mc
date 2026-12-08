@@ -12,10 +12,20 @@ function clampReps(reps as Number) as Number {
 }
 
 (:test)
-function koan16_functions(logger as Logger) as Boolean {
-    Test.assertEqual(clampReps(-3), FILL_ME_IN);
-    Test.assertEqual(clampReps(12), FILL_ME_IN);
-    Test.assertEqual(clampReps(150), FILL_ME_IN);
+function koan16a_functions(logger as Logger) as Boolean {
+    Test.assertEqual(clampReps(-3), 0);
+    return true;
+}
+
+(:test)
+function koan16b_functions(logger as Logger) as Boolean {
+    Test.assertEqual(clampReps(12), 12);
+    return true;
+}
+
+(:test)
+function koan16c_functions(logger as Logger) as Boolean {
+    Test.assertEqual(clampReps(150), 99);
     return true;
 }
 
@@ -31,9 +41,14 @@ function liftName(lift as Symbol) as String {
 }
 
 (:test)
-function koan17_switch(logger as Logger) as Boolean {
-    Test.assert(sameText(liftName(:bench), FILL_ME_IN));
-    Test.assert(sameText(liftName(:curl), FILL_ME_IN));
+function koan17a_switch(logger as Logger) as Boolean {
+    Test.assert(sameText(liftName(:bench), "Bench press"));
+    return true;
+}
+
+(:test)
+function koan17b_switch(logger as Logger) as Boolean {
+    Test.assert(sameText(liftName(:curl), "Unknown"));
     return true;
 }
 
@@ -53,10 +68,20 @@ function setsFor(goal as Symbol) as Number {
 }
 
 (:test)
-function koan18_fallThrough(logger as Logger) as Boolean {
-    Test.assertEqual(setsFor(:hypertrophy), FILL_ME_IN);
-    Test.assertEqual(setsFor(:strength), FILL_ME_IN);
-    Test.assertEqual(setsFor(:mobility), FILL_ME_IN);
+function koan18a_fallThrough(logger as Logger) as Boolean {
+    Test.assertEqual(setsFor(:hypertrophy), 3);
+    return true;
+}
+
+(:test)
+function koan18b_fallThrough(logger as Logger) as Boolean {
+    Test.assertEqual(setsFor(:strength), 5);
+    return true;
+}
+
+(:test)
+function koan18c_fallThrough(logger as Logger) as Boolean {
+    Test.assertEqual(setsFor(:mobility), 1);
     return true;
 }
 
@@ -75,6 +100,6 @@ function koan19_methodReferences(logger as Logger) as Boolean {
     var callback = counter.method(:bump);
     callback.invoke();
     callback.invoke();
-    Test.assertEqual(counter.count, FILL_ME_IN);
+    Test.assertEqual(counter.count, 2);
     return true;
 }

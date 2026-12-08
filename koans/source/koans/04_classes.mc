@@ -31,35 +31,74 @@ class BodyweightSet extends WorkoutSet {
 }
 
 (:test)
-function koan20_objects(logger as Logger) as Boolean {
+function koan20a_objects(logger as Logger) as Boolean {
     var squat = new WorkoutSet(5, 100.0);
-    Test.assertEqual(squat.volume(), FILL_ME_IN);
+    Test.assertEqual(squat.volume(), 500.0);
+    return true;
+}
 
+(:test)
+function koan20b_objects(logger as Logger) as Boolean {
     // == on objects compares identity, not contents.
     var a = new WorkoutSet(5, 80.0);
     var b = new WorkoutSet(5, 80.0);
-    Test.assertEqual(a == b, FILL_ME_IN);
-    Test.assertEqual(a == a, FILL_ME_IN);
+    Test.assertEqual(a == b, false);
     return true;
 }
 
 (:test)
-function koan21_inheritance(logger as Logger) as Boolean {
+function koan20c_objects(logger as Logger) as Boolean {
+    // == on objects compares identity, not contents.
+    var a = new WorkoutSet(5, 80.0);
+    Test.assertEqual(a == a, true);
+    return true;
+}
+
+(:test)
+function koan21a_inheritance(logger as Logger) as Boolean {
     var pullUps = new BodyweightSet(12);
-    Test.assertEqual(pullUps.volume(), FILL_ME_IN);
-    Test.assertEqual(pullUps.kg, FILL_ME_IN);
-    Test.assertEqual(pullUps instanceof WorkoutSet, FILL_ME_IN);
+    Test.assertEqual(pullUps.volume(), 12.0);
     return true;
 }
 
 (:test)
-function koan22_has(logger as Logger) as Boolean {
+function koan21b_inheritance(logger as Logger) as Boolean {
+    var pullUps = new BodyweightSet(12);
+    Test.assertEqual(pullUps.kg, 0.0);
+    return true;
+}
+
+(:test)
+function koan21c_inheritance(logger as Logger) as Boolean {
+    var pullUps = new BodyweightSet(12);
+    Test.assertEqual(pullUps instanceof WorkoutSet, true);
+    return true;
+}
+
+(:test)
+function koan22a_has(logger as Logger) as Boolean {
     // "has" asks at runtime whether an object or module has a member with that name.
     // On real watches it's how you check for optional APIs.
     var squat = new WorkoutSet(5, 100.0);
-    Test.assertEqual(squat has :volume, FILL_ME_IN);
-    Test.assertEqual(squat has :rest, FILL_ME_IN);
-    Test.assertEqual(Toybox has :ActivityRecording, FILL_ME_IN);
+    Test.assertEqual(squat has :volume, true);
+    return true;
+}
+
+(:test)
+function koan22b_has(logger as Logger) as Boolean {
+    // "has" asks at runtime whether an object or module has a member with that name.
+    // On real watches it's how you check for optional APIs.
+    var squat = new WorkoutSet(5, 100.0);
+    Test.assertEqual(squat has :rest, false);
+    return true;
+}
+
+(:test)
+function koan22c_has(logger as Logger) as Boolean {
+    // "has" asks at runtime whether an object or module has a member with that name.
+    // On real watches it's how you check for optional APIs: createBufferedBitmap()
+    // only exists on watches with Connect IQ 4.0 or newer.
+    Test.assertEqual(Toybox.Graphics has :createBufferedBitmap, true);
     return true;
 }
 
@@ -77,9 +116,15 @@ class Plates {
 }
 
 (:test)
-function koan23_enumsAndStatics(logger as Logger) as Boolean {
+function koan23a_enumsAndStatics(logger as Logger) as Boolean {
     // Enum members are Numbers, counting from 0 unless you assign values.
-    Test.assertEqual(LIFT_DEADLIFT, FILL_ME_IN);
-    Test.assertEqual(Plates.perSide(100.0, 20.0), FILL_ME_IN);
+    Test.assertEqual(LIFT_DEADLIFT, 2);
+    return true;
+}
+
+(:test)
+function koan23b_enumsAndStatics(logger as Logger) as Boolean {
+    // A static function is called on the class itself, with no object.
+    Test.assertEqual(Plates.perSide(100.0, 20.0), 40.0);
     return true;
 }
