@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connect IQ Solutions</title>
+<meta name="claude:search" content="Worked answers for the 26 Connect IQ project steps: Monkey C code for each step with notes on why it works, and pointers to the guide sections that hold the rest. A documentation page with copyable code blocks and a contents sidebar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Outfit:wght@500;600&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+
+</head>
+<body data-page="solutions">
+<header class="top"><a class="brand" href="index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="11" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M13 6v7l4 3" fill="none" stroke="#ff7a1a" stroke-width="2.5" stroke-linecap="round"/></svg>Connect IQ · fēnix 8</a><nav class="nav" aria-label="Pages"><a href="index.html">Home</a><a href="guide.html">Guide</a><a href="projects.html">Projects</a><a href="solutions.html" aria-current="page">Solutions</a></nav><div class="tools"><button class="btn" id="expand-all" type="button">Expand all</button><button class="btn" id="collapse-all" type="button">Collapse all</button></div></header>
+<div class="hero"><div class="hero-in">
+<h1>Solutions</h1>
+<p>One worked answer per step. Finish the step's checklist first, then compare: a different solution that passes every check is still right. Back to the briefs: <a href="projects.html">Projects</a>.</p>
+</div></div>
+<div class="wrap"><nav class="toc" aria-label="Contents"><details><summary>Contents</summary><input id="toc-filter" type="search" placeholder="Filter sections" aria-label="Filter sections"><ol><li class="grp"><a href="#hellofenix">HelloFenix</a><ol><li><a href="#h1-generate-the-template-and-strip-it-down">H1: Generate the template and strip it down</a></li><li><a href="#h2-count-button-presses">H2: Count button presses</a></li><li><a href="#h3-a-live-clock-and-the-battery">H3: A live clock and the battery</a></li><li><a href="#h4-on-your-wrist-with-a-log">H4: On your wrist, with a log</a></li></ol></li><li class="grp"><a href="#meridian">Meridian</a><ol><li><a href="#m1-a-face-that-shows-its-data-as-text">M1: A face that shows its data as text</a></li><li><a href="#m2-the-dial">M2: The dial</a></li><li><a href="#m3-hands-and-the-step-ring">M3: Hands and the step ring</a></li><li><a href="#m4-seconds-that-survive-sleep">M4: Seconds that survive sleep</a></li><li><a href="#m5-heart-rate-from-a-complication">M5: Heart rate from a complication</a></li><li><a href="#m6-settings-two-ways">M6: Settings, two ways</a></li><li><a href="#m7-optional-cheaper-partial-updates">M7 (optional): Cheaper partial updates</a></li></ol></li><li class="grp"><a href="#zonering">ZoneRing</a><ol><li><a href="#z1-a-one-number-field">Z1: A one-number field</a></li><li><a href="#z2-zone-maths-tests-first">Z2: Zone maths, tests first</a></li><li><a href="#z3-a-full-datafield-that-tracks-hard-time">Z3: A full DataField that tracks hard time</a></li><li><a href="#z4-draw-for-every-slot">Z4: Draw for every slot</a></li><li><a href="#z5-write-to-the-fit-file-then-run-it-for-real">Z5: Write to the FIT file, then run it for real</a></li></ol></li><li class="grp"><a href="#setlog">SetLog</a><ol><li><a href="#s1-the-model-tests-first">S1: The model, tests first</a></li><li><a href="#s2-the-main-screen-and-the-buttons">S2: The main screen and the buttons</a></li><li><a href="#s3-menus-the-set-picker-and-the-confirmation">S3: Menus, the set picker and the confirmation</a></li><li><a href="#s4-settings-units-rest-time-and-sounds">S4: Settings: units, rest time and sounds</a></li><li><a href="#s5-storage-with-a-version-number">S5: Storage with a version number</a></li><li><a href="#s6-time-heart-rate-and-alerts">S6: Time, heart rate and alerts</a></li><li><a href="#s7-record-a-real-activity">S7: Record a real activity</a></li><li><a href="#s8-a-glance-and-send-last-workout">S8: A glance, and "Send last workout"</a></li><li><a href="#s9-a-plan-note-from-the-background">S9: A plan note from the background</a></li><li><a href="#s10-test-profile-and-publish">S10: Test, profile and publish</a></li></ol></li></ol></details></nav><main class="doc"><section class="sec l2" id="sec-hellofenix"><div class="head"><button class="fold" type="button" aria-expanded="true" aria-label="Fold this section"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 6l4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h2 id="hellofenix" class="ht">HelloFenix</h2><a class="anchor" href="#hellofenix" aria-label="Link to this section">#</a></div><div class="body"><section class="sec l3" id="sec-h1-generate-the-template-and-strip-it-down"><div class="head"><button class="fold" type="button" aria-expanded="true" aria-label="Fold this section"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 6l4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h3 id="h1-generate-the-template-and-strip-it-down" class="ht">H1: Generate the template and strip it down</h3><a class="anchor" href="#h1-generate-the-template-and-strip-it-down" aria-label="Link to this section">#</a></div><div class="body"><p><strong>What to delete.</strong> Everything that only served the template's demo: the layout in <code>resources/layouts/</code>, the menu in <code>resources/menus/</code>, the menu delegate's <code>.mc</code> file, and any image only the layout drew. Keep <code>resources/drawables/</code> and the launcher icon, because <code>manifest.xml</code> points at them.</p><p><strong>What to check in what's left.</strong> <code>manifest.xml</code> has <code>type="watch-app"</code>, <code>entry="HelloFenixApp"</code>, <code>minApiLevel="5.0.0"</code> and the product <code>fenix8solar51mm</code>. <code>monkey.jungle</code>:</p><div class="code"><div class="code-bar"><span>text</span><button class="copy" type="button">Copy</button></div><pre><code>project.manifest = manifest.xml
+project.typecheck = 3</code></pre></div><p><code>resources/strings/strings.xml</code>:</p><div class="code"><div class="code-bar"><span>XML</span><button class="copy" type="button">Copy</button></div><pre><code><span class="x">&lt;strings</span><span class="x">&gt;</span>
+    <span class="x">&lt;string</span> <span class="v">id</span>=<span class="s">"AppName"</span><span class="x">&gt;</span>HelloFenix<span class="x">&lt;/string</span><span class="x">&gt;</span>
+    <span class="x">&lt;string</span> <span class="v">id</span>=<span class="s">"Greeting"</span><span class="x">&gt;</span>Hello, fenix!<span class="x">&lt;/string</span><span class="x">&gt;</span>
+<span class="x">&lt;/strings</span><span class="x">&gt;</span></code></pre></div><p><code>source/HelloFenixApp.mc</code>:</p><div class="code"><div class="code-bar"><span>Monkey C</span><button class="copy" type="button">Copy</button></div><pre><code><span class="k">import</span> <span class="t">Toybox</span>.<span class="t">Application</span>;
+<span class="k">import</span> <span class="t">Toybox</span>.<span class="t">Lang</span>;
+<span class="k">import</span> <span class="t">Toybox</span>.<span class="t">WatchUi</span>;
+
+<span class="c">//! The entry point: makes the first view and its delegate.</span>
+<span class="k">class</span> <span class="t">HelloFenixApp</span> <span class="k">extends</span> <span class="t">Application</span>.<span class="t">AppBase</span> {
+
+    <span class="k">function</span> initialize() {
+        <span class="t">AppBase</span>.initialize();
+    }
+
+    <span class="k">function</span> getInitialView() <span class="k">as</span> [<span class="t">Views</span>] <span class="k">or</span> [<span class="t">Views</span>, <span class="t">InputDelegates</span>] {
+        <span class="k">return</span> [<span class="k">new</span> <span class="t">HelloFenixView</span>(), <span class="k">new</span> <span class="t">HelloFenixDelegate</span>()];
+    }
+}</code></pre></div><p><code>source/HelloFenixView.mc</code>:</p><div class="code"><div class="code-bar"><span>Monkey C</span><button class="copy" type="button">Copy</button></div><pre><code><span class="k">import</span> <span class="t">Toybox</span>.<span class="t">Graphics</span>;
+<span class="k">import</span> <span class="t">Toybox</span>.<span class="t">Lang</span>;
+<span class="k">import</span> <span class="t">Toybox</span>.<span class="t">WatchUi</span>;
+
+<span class="c">//! Draws the screen.</span>
+<span class="k">class</span> <span class="t">HelloFenixView</span> <span class="k">extends</span> <span class="t">WatchUi</span>.<span class="t">View</span> {
+
+    <span class="k">private</span> <span class="k">var</span> _greeting <span class="k">as</span> <span class="t">String</span> = <span class="s">""</span>;
+
+    <span class="k">function</span> initialize() {
+        <span class="t">View</span>.initialize();
+    }
+
+    <span class="c">//! Runs once, before the first draw: load resources here.</span>
+    <span class="k">function</span> onLayout(dc <span class="k">as</span> <span class="t">Dc</span>) <span class="k">as</span> <span class="t">Void</span> {
+        _greeting = <span class="t">WatchUi</span>.loadResource(<span class="t">Rez</span>.<span class="t">Strings</span>.<span class="t">Greeting</span>) <span class="k">as</span> <span class="t">String</span>;
+    }
+
+    <span class="k">function</span> onUpdate(dc <span class="k">as</span> <span class="t">Dc</span>) <span class="k">as</span> <span class="t">Void</span> {
+        dc.setColor(<span class="t">Graphics</span>.<span class="t">COLOR_BLACK</span>, <span class="t">Graphics</span>.<span class="t">COLOR_BLACK</span>);
+        dc.clear();
+        dc.setColor(<span class="t">Graphics</span>.<span class="t">COLOR_WHITE</span>, <span class="t">Graphics</span>.<span class="t">COLOR_TRANSPARENT</span>);
+        dc.drawText(dc.getWidth() / <span class="n">2</span>, dc.getHeight() / <span class="n">2</span>, <span class="t">Graphics</span>.<span class="t">FONT_MEDIUM</span>, _greeting,
+            <span class="t">Graphics</span>.<span class="t">TEXT_JUSTIFY_CENTER</span> | <span class="t">Graphics</span>.<span class="t">TEXT_JUSTIFY_VCENTER</span>);
+    }
+}</code></pre></div><p><code>source/HelloFenixDelegate.mc</code>:</p><div class="code"><div class="code-bar"><span>Monkey C</span><button class="copy" type="button">Copy</button></div><pre><code><span class="k">import</span> <span class="t">Toybox</span>.<span class="t">WatchUi</span>;
+
+<span class="c">//! Turns input into calls on the view. Nothing to handle yet.</span>
+<span class="k">class</span> <span class="t">HelloFenixDelegate</span> <span class="k">extends</span> <span class="t">WatchUi</span>.<span class="t">BehaviorDelegate</span> {
+
+    <span class="k">function</span> initialize() {
+        <span class="t">BehaviorDelegate</span>.initialize();
+    }
+}</code></pre></div><p><strong>Why it's built this way:</strong></p><ul><li><p><code>loadResource()</code> runs in <code>onLayout()</code>, not <code>onUpdate()</code>. Loading reads from the app file, and <code>onUpdate()</code> can run every second.</p></li><li><p><code>onUpdate()</code> clears the screen first, because the previous frame isn't guaranteed to still be there.</p></li><li><p><code>as String</code> tells the checker which of the many resource types <code>loadResource()</code> can return you expect.</p></li><li><p>Every class calls its parent's <code>initialize()</code> first. Leave it out and the parent half of the object is never set up.</p></li></ul><p><strong>The guide's version:</strong> <a href="guide.html#35-the-source">3.5 The source</a> builds the same three files by hand, with H2's counter already in them.</p></div></section><section class="sec l3" id="sec-h2-count-button-presses"><div class="head"><button class="fold" type="button" aria-expanded="true" aria-label="Fold this section"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 6l4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h3 id="h2-count-button-presses" class="ht">H2: Count button presses</h3><a class="anchor" href="#h2-count-button-presses" aria-label="Link to this section">#</a></div><div class="body"><p><code>source/HelloFenixView.mc</code>:</p><div class="code"><div class="code-bar"><span>Monkey C</span><button class="copy" type="button">Copy</button></div><pre><code><span class="k">import</span> <span class="t">Toybox</span>.<span class="t">Graphics</span>;
+<span class="k">import</span> <span class="t">Toybox</span>.<span class="t">Lang</span>;
+<span class="k">import</span> <span class="t">Toybox</span>.<span class="t">WatchUi</span>;
+
+<span class="k">class</span> <span class="t">HelloFenixView</span> <span class="k">extends</span> <span class="t">WatchUi</span>.<span class="t">View</span> {
+
+    <span class="k">private</span> <span class="k">var</span> _greeting <span class="k">as</span> <span class="t">String</span> = <span class="s">""</span>;
+    <span class="k">private</span> <span class="k">var</span> _presses <span class="k">as</span> <span class="t">Number</span> = <span class="n">0</span>;
+
+    <span class="k">function</span> initialize() {
+        <span class="t">View</span>.initialize();
+    }
+
+    <span class="k">function</span> onLayout(dc <span class="k">as</span> <span class="t">Dc</span>) <span class="k">as</span> <span class="t">Void</span> {
+        _greeting = <span class="t">WatchUi</span>.loadResource(<span class="t">Rez</span>.<span class="t">Strings</span>.<span class="t">Greeting</span>) <span class="k">as</span> <span class="t">String</span>;
+    }
+
+    <span class="k">function</span> onUpdate(dc <span class="k">as</span> <span class="t">Dc</span>) <span class="k">as</span> <span class="t">Void</span> {
+        <span class="k">var</span> cx = dc.getWidth() / <span class="n">2</span>;
+        <span class="k">var</span> cy = dc.getHeight() / <span class="n">2</span>;
+        dc.setColor(<span class="t">Graphics</span>.<span class="t">COLOR_BLACK</span>, <span class="t">Graphics</span>.<span class="t">COLOR_BLACK</span>);
+        dc.clear();
+        dc.setColor(<span class="t">Graphics</span>.<span class="t">COLOR_WHITE</span>, <span class="t">Graphics</span>.<span class="t">COLOR_TRANSPARENT</span>);
+        dc.drawText(cx, cy - <span class="n">35</span>, <span class="t">Graphics</span>.<span class="t">FONT_MEDIUM</span>, _greeting,
+            <span class="t">Graphics</span>.<span class="t">TEXT_JUSTIFY_CENTER</span> | <span class="t">Graphics</span>.<span class="t">TEXT_JUSTIFY_VCENTER</span>);
+        dc.setColor(<span class="t">Graphics</span>.<span class="t">COLOR_ORANGE</span>, <span class="t">Graphics</span>.<span class="t">COLOR_TRANSPARENT</span>);
+        dc.drawText(cx, cy + <span class="n">20</span>, <span class="t">Graphics</span>.<span class="t">FONT_NUMBER_MEDIUM</span>, _presses.toString(),
+            <span class="t">Graphics</span>.<span class="t">TEXT_JUSTIFY_CENTER</span> | <span class="t">Graphics</span>.<span class="t">TEXT_JUSTIFY_VCENTER</span>);
+    }
+
+    <span class="c">//! The view owns the count. The delegate only asks for changes.</span>
+    <span class="k">function</span> increment() <span class="k">as</span> <span class="t">Void</span> {
+        _presses += <span class="n">1</span>;
+        <span class="t">WatchUi</span>.requestUpdate();
+    }
+
+    <span class="k">function</span> decrement() <span class="k">as</span> <span class="t">Void</span> {
+        <span class="k">if</span> (_presses &gt; <span class="n">0</span>) {
+            _presses -= <span class="n">1</span>;
+            <span class="t">WatchUi</span>.requestUpdate();
+        }
+    }
+}</code></pre></div><p><code>source/HelloFenixDelegate.mc</code>:</p><div class="code"><div class="code-bar"><span>Monkey C</span><button class="copy" type="button">Copy</button></div><pre><code><span class="k">import</span> <span class="t">Toybox</span>.<span class="t">Lang</span>;
+<span class="k">import</span> <span class="t">Toybox</span>.<span class="t">WatchUi</span>;
+
+<span class="k">class</span> <span class="t">HelloFenixDelegate</span> <span class="k">extends</span> <span class="t">WatchUi</span>.<span class="t">BehaviorDelegate</span> {
+
+    <span class="c">// One-way: the delegate knows the view, the view doesn't know the delegate.</span>
+    <span class="c">// No reference cycle, so both are freed when the app ends.</span>
+    <span class="k">private</span> <span class="k">var</span> _view <span class="k">as</span> <span class="t">HelloFenixView</span>;
+
+    <span class="k">function</span> initialize(view <span class="k">as</span> <span class="t">HelloFenixView</span>) {
+        <span class="t">BehaviorDelegate</span>.initialize();
+        _view = view;
+    }
+
+    <span class="c">// START</span>
+    <span class="k">function</span> onSelect() <span class="k">as</span> <span class="t">Boolean</span> {
+        _view.increment();
+        <span class="k">return</span> <span class="k">true</span>;
+    }
+
+    <span class="c">// UP</span>
+    <span class="k">function</span> onPreviousPage() <span class="k">as</span> <span class="t">Boolean</span> {
+        _view.increment();
+        <span class="k">return</span> <span class="k">true</span>;
+    }
+
+    <span class="c">// DOWN</span>
+    <span class="k">function</span> onNextPage() <span class="k">as</span> <span class="t">Boolean</span> {
+        _view.decrement();
+        <span class="k">return</span> <span class="k">true</span>;
+    }
+
+    <span class="c">// Long press on UP. false: let the system do its default.</span>
+    <span class="k">function</span> onMenu() <span class="k">as</span> <span class="t">Boolean</span> {
+        <span class="k">return</span> <span class="k">false</span>;
+    }
+}</code></pre></div><p>In <code>source/HelloFenixApp.mc</code>, hand the view to the delegate:</p><div class="code"><div class="code-bar"><span>Monkey C</span><button class="copy" type="button">Copy</button></div><pre><code>    <span class="k">function</span> getInitialView() <span class="k">as</span> [<span class="t">Views</span>] <span class="k">or</span> [<span class="t">Views</span>, <span class="t">InputDelegates</span>] {
+        <span class="k">var</span> view = <span class="k">new</span> <span class="t">HelloFenixView</span>();
+        <span class="k">return</span> [view, <span class="k">new</span> <span class="t">HelloFenixDelegate</span>(view)];
+    }</code></pre></div><p><strong>Why it's built this way:</strong></p><ul><li><p>Changing the count never draws. <code>requestUpdate()</code> asks for a redraw, and the system calls <code>onUpdate()</code> when it's ready.</p></li><li><p>There's no <code>onBack()</code>. Not overriding it is the same as returning <code>false</code>, so BACK keeps its default: pop the view, which closes the app.</p></li><li><p><code>decrement()</code> only asks for a redraw when something changed.</p></li></ul><p><strong>The guide's version:</strong> <a href="guide.html#35-the-source">3.5 The source</a> and exercise 2 in <a href="guide.html#solutions-to-39">Solutions to 3.9</a>.</p></div></section><section class="sec l3" id="sec-h3-a-live-clock-and-the-battery"><div class="head"><button class="fold" type="button" aria-expanded="true" aria-label="Fold this section"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 6l4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h3 id="h3-a-live-clock-and-the-battery" class="ht">H3: A live clock and the battery</h3><a class="anchor" href="#h3-a-live-clock-and-the-battery" aria-label="Link to this section">#</a></div><div class="body"><p>All the changes are in <code>source/HelloFenixView.mc</code>. Two more imports:</p><div class="code"><div class="code-bar"><span>Monkey C</span><button class="copy" type="button">Copy</button></div><pre><code><span class="k">import</span> <span class="t">Toybox</span>.<span class="t">System</span>;
+<span class="k">import</span> <span class="t">Toybox</span>.<span class="t">Timer</span>;</code></pre></div><p>A member for the timer, next to the others:</p><div class="code"><div class="code-bar"><span>Monkey C</span><button class="copy" type="button">Copy</button></div><pre><code>    <span class="k">private</span> <span class="k">var</span> _timer <span class="k">as</span> <span class="t">Timer</span>.<span class="t">Timer</span>? = <span class="k">null</span>;</code></pre></div><p>The timer runs only while the view is on screen:</p><div class="code"><div class="code-bar"><span>Monkey C</span><button class="copy" type="button">Copy</button></div><pre><code>    <span class="c">//! The view comes to the foreground: tick once a second.</span>
+    <span class="k">function</span> onShow() <span class="k">as</span> <span class="t">Void</span> {
+        <span class="k">var</span> timer = <span class="k">new</span> <span class="t">Timer</span>.<span class="t">Timer</span>();
+        timer.start(method<span class="a">(:onTick)</span>, <span class="n">1000</span>, <span class="k">true</span>);   <span class="c">// every 1000 ms, repeating</span>
+        _timer = timer;
+    }
+
+    <span class="c">//! The view leaves the foreground: stop ticking.</span>
+    <span class="k">function</span> onHide() <span class="k">as</span> <span class="t">Void</span> {
+        <span class="k">var</span> timer = _timer;
+        <span class="k">if</span> (timer != <span class="k">null</span>) {
+            timer.stop();
+            _timer = <span class="k">null</span>;   <span class="c">// drops the timer, and with it its reference back to this view</span>
+        }
+    }
+
+    <span class="k">function</span> onTick() <span class="k">as</span> <span class="t">Void</span> {
+        <span class="t">WatchUi</span>.requestUpdate();
+    }</code></pre></div><p>At the end of <code>onUpdate()</code>:</p><div class="code"><div class="code-bar"><span>Monkey C</span><button class="copy" type="button">Copy</button></div><pre><code>        <span class="k">var</span> clock = <span class="t">System</span>.getClockTime();
+        <span class="k">var</span> time = clock.hour.format(<span class="s">"%02d"</span>) + <span class="s">":"</span> + clock.min.format(<span class="s">"%02d"</span>);
+        dc.setColor(<span class="t">Graphics</span>.<span class="t">COLOR_WHITE</span>, <span class="t">Graphics</span>.<span class="t">COLOR_TRANSPARENT</span>);
+        dc.drawText(cx, cy - <span class="n">85</span>, <span class="t">Graphics</span>.<span class="t">FONT_SMALL</span>, time,
+            <span class="t">Graphics</span>.<span class="t">TEXT_JUSTIFY_CENTER</span> | <span class="t">Graphics</span>.<span class="t">TEXT_JUSTIFY_VCENTER</span>);
+
+        <span class="k">var</span> battery = <span class="t">System</span>.getSystemStats().battery.format(<span class="s">"%.0f"</span>) + <span class="s">"%"</span>;
+        dc.setColor(<span class="t">Graphics</span>.<span class="t">COLOR_LT_GRAY</span>, <span class="t">Graphics</span>.<span class="t">COLOR_TRANSPARENT</span>);
+        dc.drawText(cx, cy + <span class="n">70</span>, <span class="t">Graphics</span>.<span class="t">FONT_XTINY</span>, battery,
+            <span class="t">Graphics</span>.<span class="t">TEXT_JUSTIFY_CENTER</span> | <span class="t">Graphics</span>.<span class="t">TEXT_JUSTIFY_VCENTER</span>);</code></pre></div><p><strong>Why it's built this way:</strong></p><ul><li><p>The tick only asks for a redraw. The time is read fresh in <code>onUpdate()</code>, so a late tick never shows a wrong time.</p></li><li><p><code>method(:onTick)</code> makes a reference to this view's <code>onTick()</code>. The timer holds it, so the timer points at the view while the view points at the timer: a cycle. Setting <code>_timer</code> to null in <code>onHide()</code> breaks it.</p></li><li><p><code>%02d</code> pads with zeros to two digits; <code>%.0f</code> prints a Float with no decimals.</p></li></ul><p><strong>The guide's version:</strong> none; the guide's HelloFenix has no clock. <a href="guide.html#112-timertimer">11.2 Timer.Timer</a> explains the same timer rules for SetLog.</p></div></section><section class="sec l3" id="sec-h4-on-your-wrist-with-a-log"><div class="head"><button class="fold" type="button" aria-expanded="true" aria-label="Fold this section"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 6l4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h3 id="h4-on-your-wrist-with-a-log" class="ht">H4: On your wrist, with a log</h3><a class="anchor" href="#h4-on-your-wrist-with-a-log" aria-label="Link to this section">#</a></div><div class="body"><p><strong>The trace.</strong> One <code>System.println()</code> per lifecycle call and handler, each naming itself, for example <code>System.println("View.onShow");</code> at the top of <code>onShow()</code>. Start, press START twice and press BACK, and the Debug Console reads:</p><div class="code"><div class="code-bar"><span>text</span><button class="copy" type="button">Copy</button></div><pre><code>App.initialize
+App.onStart
+App.getInitialView
+View.initialize
+View.onLayout 280x280
+View.onShow
+Delegate.onSelect
+Delegate.onSelect
+View.onHide
+App.onStop</code></pre></div><p><code>onStart()</code> and <code>onStop()</code> are new in the app class:</p><div class="code"><div class="code-bar"><span>Monkey C</span><button class="copy" type="button">Copy</button></div><pre><code>    <span class="k">function</span> onStart(state <span class="k">as</span> <span class="t">Dictionary</span>?) <span class="k">as</span> <span class="t">Void</span> {
+        <span class="t">System</span>.println(<span class="s">"App.onStart"</span>);
+    }
+
+    <span class="k">function</span> onStop(state <span class="k">as</span> <span class="t">Dictionary</span>?) <span class="k">as</span> <span class="t">Void</span> {
+        <span class="t">System</span>.println(<span class="s">"App.onStop"</span>);
+    }</code></pre></div><p><strong>The hint line.</strong> Two strings in <code>resources/strings/strings.xml</code>:</p><div class="code"><div class="code-bar"><span>XML</span><button class="copy" type="button">Copy</button></div><pre><code>    <span class="x">&lt;string</span> <span class="v">id</span>=<span class="s">"HintButtons"</span><span class="x">&gt;</span>Press START<span class="x">&lt;/string</span><span class="x">&gt;</span>
+    <span class="x">&lt;string</span> <span class="v">id</span>=<span class="s">"HintTouch"</span><span class="x">&gt;</span>Tap or press START<span class="x">&lt;/string</span><span class="x">&gt;</span></code></pre></div><p>In the view, a member and one decision in <code>onLayout()</code>:</p><div class="code"><div class="code-bar"><span>Monkey C</span><button class="copy" type="button">Copy</button></div><pre><code>    <span class="k">private</span> <span class="k">var</span> _hint <span class="k">as</span> <span class="t">String</span> = <span class="s">""</span>;
+
+    <span class="k">function</span> onLayout(dc <span class="k">as</span> <span class="t">Dc</span>) <span class="k">as</span> <span class="t">Void</span> {
+        <span class="t">System</span>.println(<span class="s">"View.onLayout "</span> + dc.getWidth() + <span class="s">"x"</span> + dc.getHeight());
+        _greeting = <span class="t">WatchUi</span>.loadResource(<span class="t">Rez</span>.<span class="t">Strings</span>.<span class="t">Greeting</span>) <span class="k">as</span> <span class="t">String</span>;
+        <span class="k">var</span> touch = <span class="t">System</span>.getDeviceSettings().isTouchScreen;
+        _hint = <span class="t">WatchUi</span>.loadResource(touch ? <span class="t">Rez</span>.<span class="t">Strings</span>.<span class="t">HintTouch</span> : <span class="t">Rez</span>.<span class="t">Strings</span>.<span class="t">HintButtons</span>) <span class="k">as</span> <span class="t">String</span>;
+    }</code></pre></div><p>and at the end of <code>onUpdate()</code>:</p><div class="code"><div class="code-bar"><span>Monkey C</span><button class="copy" type="button">Copy</button></div><pre><code>        dc.drawText(cx, cy + <span class="n">105</span>, <span class="t">Graphics</span>.<span class="t">FONT_XTINY</span>, _hint,
+            <span class="t">Graphics</span>.<span class="t">TEXT_JUSTIFY_CENTER</span> | <span class="t">Graphics</span>.<span class="t">TEXT_JUSTIFY_VCENTER</span>);</code></pre></div><p><strong>Swedish.</strong> <code>resources-swe/strings/strings.xml</code>, with exactly the same ids:</p><div class="code"><div class="code-bar"><span>XML</span><button class="copy" type="button">Copy</button></div><pre><code><span class="x">&lt;strings</span><span class="x">&gt;</span>
+    <span class="x">&lt;string</span> <span class="v">id</span>=<span class="s">"AppName"</span><span class="x">&gt;</span>HelloFenix<span class="x">&lt;/string</span><span class="x">&gt;</span>
+    <span class="x">&lt;string</span> <span class="v">id</span>=<span class="s">"Greeting"</span><span class="x">&gt;</span>Hej, fenix!<span class="x">&lt;/string</span><span class="x">&gt;</span>
+    <span class="x">&lt;string</span> <span class="v">id</span>=<span class="s">"HintButtons"</span><span class="x">&gt;</span>Tryck på START<span class="x">&lt;/string</span><span class="x">&gt;</span>
+    <span class="x">&lt;string</span> <span class="v">id</span>=<span class="s">"HintTouch"</span><span class="x">&gt;</span>Tryck på skärmen eller START<span class="x">&lt;/string</span><span class="x">&gt;</span>
+<span class="x">&lt;/strings</span><span class="x">&gt;</span></code></pre></div><p>and both languages in <code>manifest.xml</code>:</p><div class="code"><div class="code-bar"><span>XML</span><button class="copy" type="button">Copy</button></div><pre><code><span class="x">&lt;iq:languages</span><span class="x">&gt;</span>
+    <span class="x">&lt;iq:language</span><span class="x">&gt;</span>eng<span class="x">&lt;/iq:language</span><span class="x">&gt;</span>
+    <span class="x">&lt;iq:language</span><span class="x">&gt;</span>swe<span class="x">&lt;/iq:language</span><span class="x">&gt;</span>
+<span class="x">&lt;/iq:languages</span><span class="x">&gt;</span></code></pre></div><p><strong>On the watch.</strong> <strong>Monkey C: Build for Device</strong>, rename the file <code>HELLO.PRG</code>, create an empty <code>HELLO.TXT</code> on your computer and copy it into <code>GARMIN/APPS/LOGS/</code>, then copy <code>HELLO.PRG</code> into <code>GARMIN/APPS</code>. After a run, <code>HELLO.TXT</code> holds the same trace. Delete it when you're done: every line is a flash write.</p><p><strong>Why it's built this way:</strong></p><ul><li><p>Whether the watch has a touchscreen never changes, so it's decided once. <code>onUpdate()</code> stays as cheap as possible.</p></li><li><p>The conditional operator picks the resource id; there's still only one <code>loadResource()</code> call.</p></li><li><p>Same ids in every language folder means the code never knows which language is running.</p></li></ul><p><strong>The guide's version:</strong> <a href="guide.html#36-the-lifecycle">3.6 The lifecycle</a>, <a href="guide.html#38-run-it-on-your-watch">3.8 Run it on your watch</a>, <a href="guide.html#58-strings-and-a-swedish-translation">5.8 Strings and a Swedish translation</a>, and exercises 1 and 3 in <a href="guide.html#solutions-to-39">Solutions to 3.9</a>.</p></div></section></div></section><section class="sec l2" id="sec-meridian"><div class="head"><button class="fold" type="button" aria-expanded="true" aria-label="Fold this section"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 6l4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h2 id="meridian" class="ht">Meridian</h2><a class="anchor" href="#meridian" aria-label="Link to this section">#</a></div><div class="body"><section class="sec l3" id="sec-m1-a-face-that-shows-its-data-as-text"><div class="head"><button class="fold" type="button" aria-expanded="true" aria-label="Fold this section"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 6l4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h3 id="m1-a-face-that-shows-its-data-as-text" class="ht">M1: A face that shows its data as text</h3><a class="anchor" href="#m1-a-face-that-shows-its-data-as-text" aria-label="Link to this section">#</a></div><div class="body"><p><code>source/MeridianApp.mc</code> returns the view alone; a delegate comes in M4:</p><div class="code"><div class="code-bar"><span>Monkey C</span><button class="copy" type="button">Copy</button></div><pre><code><span class="k">import</span> <span class="t">Toybox</span>.<span class="t">Application</span>;
+<span class="k">import</span> <span class="t">Toybox</span>.<span class="t">Lang</span>;
+<span class="k">import</span> <span class="t">Toybox</span>.<span class="t">WatchUi</span>;
+
+<span class="k">class</span> <span class="t">MeridianApp</span> <span class="k">extends</span> <span class="t">Application</span>.<span class="t">AppBase</span> {
+
+    <span class="k">function</span> initialize() {
+        <span class="t">AppBase</span>.initialize();
+    }
+
+    <span class="k">function</span> getInitialView() <span class="k">as</span> [<span class="t">Views</span>] <span class="k">or</span> [<span class="t">Views</span>, <span class="t">InputDelegates</span>] {
+        <span class="k">return</span> [<span class="k">new</span> <span class="t">MeridianView</span>()];
+    }
+}</code></pre></div><p><code>source/MeridianView.mc</code>:</p><div class="code"><div class="code-bar"><span>Monkey C</span><button class="copy" type="button">Copy</button></div><pre><code><span class="k">import</span> <span class="t">Toybox</span>.<span class="t">Graphics</span>;
+<span class="k">import</span> <span class="t">Toybox</span>.<span class="t">Lang</span>;
+<span class="k">import</span> <span class="t">Toybox</span>.<span class="t">System</span>;
+<span class="k">import</span> <span class="t">Toybox</span>.<span class="t">Time</span>;
+<span class="k">import</span> <span class="t">Toybox</span>.<span class="t">Time</span>.<span class="t">Gregorian</span>;
+<span class="k">import</span> <span class="t">Toybox</span>.<span class="t">WatchUi</span>;
+
+<span class="k">class</span> <span class="t">MeridianView</span> <span class="k">extends</span> <span class="t">WatchUi</span>.<span class="t">WatchFace</span> {
+
+    <span class="k">private</span> <span class="k">var</span> _cx <span class="k">as</span> <span class="t">Number</span> = <span class="n">0</span>;
+    <span class="k">private</span> <span class="k">var</span> _cy <span class="k">as</span> <span class="t">Number</span> = <span class="n">0</span>;
+
+    <span class="c">// Gathered once per onUpdate(). The drawing code only reads these.</span>
+    <span class="k">private</span> <span class="k">var</span> _timeText <span class="k">as</span> <span class="t">String</span> = <span class="s">""</span>;
+    <span class="k">private</span> <span class="k">var</span> _dateText <span class="k">as</span> <span class="t">String</span> = <span class="s">""</span>;
+    <span class="k">private</span> <span class="k">var</span> _batteryText <span class="k">as</span> <span class="t">String</span> = <span class="s">""</span>;
+
+    <span class="k">function</span> initialize() {
+        <span class="t">WatchFace</span>.initialize();
+    }
+
+    <span class="k">function</span> onLayout(dc <span class="k">as</span> <span class="t">Dc</span>) <span class="k">as</span> <span class="t">Void</span> {
+        _cx = dc.getWidth() / <span class="n">2</span>;
+        _cy = dc.getHeight() / <span class="n">2</span>;
+    }
+
+    <span class="c">//! Every second while awake, once a minute while asleep.</span>
+    <span class="k">function</span> onUpdate(dc <span class="k">as</span> <span class="t">Dc</span>) <span class="k">as</span> <span class="t">Void</span> {
+        refreshData();
+        drawFace(dc);
+    }
+
+    <span class="k">private</span> <span class="k">function</span> refreshData() <span class="k">as</span> <span class="t">Void</span> {
+        <span class="k">var</span> clock = <span class="t">System</span>.getClockTime();
+        _timeText = clock.hour.format(<span class="s">"%02d"</span>) + <span class="s">":"</span> + clock.min.format(<span class="s">"%02d"</span>);
+        <span class="k">var</span> today = <span class="t">Gregorian</span>.info(<span class="t">Time</span>.now(), <span class="t">Time</span>.<span class="t">FORMAT_MEDIUM</span>);
+        _dateText = <span class="t">Lang</span>.format(<span class="s">"$1$ $2$"</span>, [today.day_of_week, today.day]).toUpper();
+        _batteryText = <span class="t">System</span>.getSystemStats().battery.format(<span class="s">"%.0f"</span>) + <span class="s">"%"</span>;
+    }
+
+    <span class="k">private</span> <span class="k">function</span> drawFace(dc <span class="k">as</span> <span class="t">Dc</span>) <span class="k">as</span> <span class="t">Void</span> {
+        dc.setColor(<span class="t">Graphics</span>.<span class="t">COLOR_BLACK</span>, <span class="t">Graphics</span>.<span class="t">COLOR_BLACK</span>);
+        dc.clear();
+        dc.setColor(<span class="t">Graphics</span>.<span class="t">COLOR_WHITE</span>, <span class="t">Graphics</span>.<span class="t">COLOR_TRANSPARENT</span>);
+        dc.drawText(_cx, _cy, <span class="t">Graphics</span>.<span class="t">FONT_NUMBER_MEDIUM</span>, _timeText,
+            <span class="t">Graphics</span>.<span class="t">TEXT_JUSTIFY_CENTER</span> | <span class="t">Graphics</span>.<span class="t">TEXT_JUSTIFY_VCENTER</span>);
+        dc.setColor(<span class="t">Graphics</span>.<span class="t">COLOR_LT_GRAY</span>, <span class="t">Graphics</span>.<span class="t">COLOR_TRANSPARENT</span>);
+        dc.drawText(_cx, _cy - <span class="n">72</span>, <span class="t">Graphics</span>.<span class="t">FONT_TINY</span>, _dateText,
+            <span class="t">Graphics</span>.<span class="t">TEXT_JUSTIFY_CENTER</span> | <span class="t">Graphics</span>.<span class="t">TEXT_JUSTIFY_VCENTER</span>);
+        <span class="c">// Right-justified: the text ends 62 px left of the centre.</span>
+        dc.drawText(_cx - <span class="n">62</span>, _cy, <span class="t">Graphics</span>.<span class="t">FONT_TINY</span>, _batteryText,
+            <span class="t">Graphics</span>.<span class="t">TEXT_JUSTIFY_RIGHT</span> | <span class="t">Graphics</span>.<span class="t">TEXT_JUSTIFY_VCENTER</span>);
+    }
+}</code></pre></div><p><strong>Why it's built this way:</strong></p><ul><li><p>Gathering and drawing are separate from the start. In M4 a second caller, the partial update, will draw without gathering.</p></li><li><p><code>FORMAT_MEDIUM</code> gives the weekday as a short name in the watch's language, so Swedish comes for free.</p></li><li><p>The face's centre is worked out once, in <code>onLayout()</code>.</p></li></ul></div></section><section class="sec l3" id="sec-m2-the-dial"><div class="head"><button class="fold" type="button" aria-expanded="true" aria-label="Fold this section"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 6l4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h3 id="m2-the-dial" class="ht">M2: The dial</h3><a class="anchor" href="#m2-the-dial" aria-label="Link to this section">#</a></div><div class="body"><p><code>source/Geometry.mc</code>:</p><div class="code"><div class="code-bar"><span>Monkey C</span><button class="copy" type="button">Copy</button></div><pre><code><span class="k">import</span> <span class="t">Toybox</span>.<span class="t">Lang</span>;
+<span class="k">import</span> <span class="t">Toybox</span>.<span class="t">Math</span>;
+
+<span class="c">//! A point at distance r from (cx, cy), at a clock angle in radians</span>
+<span class="c">//! (0 = 12 o'clock, growing clockwise). Screen y grows downwards.</span>
+<span class="k">function</span> clockPoint(cx <span class="k">as</span> <span class="t">Numeric</span>, cy <span class="k">as</span> <span class="t">Numeric</span>, r <span class="k">as</span> <span class="t">Numeric</span>, angle <span class="k">as</span> <span class="t">Numeric</span>) <span class="k">as</span> <span class="t">Point2D</span> {
+    <span class="k">return</span> [cx + r * <span class="t">Math</span>.sin(angle), cy - r * <span class="t">Math</span>.cos(angle)] <span class="k">as</span> <span class="t">Point2D</span>;
+}</code></pre></div><p>In <code>MeridianView.mc</code>, add <code>import Toybox.Math;</code> and draw the ring and ticks right after <code>dc.clear()</code>:</p><div class="code"><div class="code-bar"><span>Monkey C</span><button class="copy" type="button">Copy</button></div><pre><code>        <span class="k">if</span> (dc <span class="k">has</span> <span class="a">:setAntiAlias</span>) {
+            dc.setAntiAlias(<span class="k">true</span>);
+        }
+        <span class="c">// The bezel ring; M3 fills it with steps.</span>
+        dc.setPenWidth(<span class="n">6</span>);
+        dc.setColor(<span class="t">Graphics</span>.<span class="t">COLOR_DK_GRAY</span>, <span class="t">Graphics</span>.<span class="t">COLOR_TRANSPARENT</span>);
+        dc.drawCircle(_cx, _cy, _cx - <span class="n">6</span>);
+        <span class="c">// Twelve hour ticks; the quarters are longer.</span>
+        dc.setColor(<span class="t">Graphics</span>.<span class="t">COLOR_WHITE</span>, <span class="t">Graphics</span>.<span class="t">COLOR_TRANSPARENT</span>);
+        dc.setPenWidth(<span class="n">3</span>);
+        <span class="k">for</span> (<span class="k">var</span> i = <span class="n">0</span>; i &lt; <span class="n">12</span>; i++) {
+            <span class="k">var</span> angle = i * <span class="t">Math</span>.<span class="t">PI</span> / <span class="n">6</span>;
+            <span class="k">var</span> outer = clockPoint(_cx, _cy, _cx - <span class="n">16</span>, angle);
+            <span class="k">var</span> inner = clockPoint(_cx, _cy, _cx - (i % <span class="n">3</span> == <span class="n">0</span> ? <span class="n">34</span> : <span class="n">26</span>), angle);
+            dc.drawLine(inner[<span class="n">0</span>], inner[<span class="n">1</span>], outer[<span class="n">0</span>], outer[<span class="n">1</span>]);
+        }</code></pre></div><p><strong>Why it's built this way:</strong></p><ul><li><p>One helper owns the clock-angle maths, so the view never mixes up sin and cos.</p></li><li><p><code>has :setAntiAlias</code> asks the object before calling a method that older watches lack.</p></li><li><p><code>Math.PI</code> is a Float, so <code>i * Math.PI / 6</code> stays a Float; no integer division sneaks in.</p></li></ul><p><strong>The guide's version:</strong> <code>clockPoint()</code> is in <a href="guide.html#52-the-trigonometry-you-need">5.2 The trigonometry you need</a>, and the tick loop in <a href="guide.html#65-the-code">6.5 The code</a>.</p></div></section><section class="sec l3" id="sec-m3-hands-and-the-step-ring"><div class="head"><button class="fold" type="button" aria-expanded="true" aria-label="Fold this section"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 6l4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h3 id="m3-hands-and-the-step-ring" class="ht">M3: Hands and the step ring</h3><a class="anchor" href="#m3-hands-and-the-step-ring" aria-label="Link to this section">#</a></div><div class="body"><p>Add <code>rotatePoints()</code> and <code>drawProgressRing()</code> to <code>Geometry.mc</code>, exactly as in <a href="guide.html#52-the-trigonometry-you-need">5.2 The trigonometry you need</a>. In the view, add <code>import Toybox.ActivityMonitor;</code>, drop <code>_timeText</code>, and add these members:</p><div class="code"><div class="code-bar"><span>Monkey C</span><button class="copy" type="button">Copy</button></div><pre><code>    <span class="k">private</span> <span class="k">var</span> _stepFraction <span class="k">as</span> <span class="t">Float</span> = <span class="n">0.0</span>;
+    <span class="c">// Hand outlines around (0, 0), pointing straight up.</span>
+    <span class="k">private</span> <span class="k">var</span> _hourHand <span class="k">as</span> <span class="t">Array</span>&lt;<span class="t">Point2D</span>&gt; = [[-<span class="n">7</span>, <span class="n">16</span>], [-<span class="n">5</span>, -<span class="n">66</span>], [<span class="n">5</span>, -<span class="n">66</span>], [<span class="n">7</span>, <span class="n">16</span>]] <span class="k">as</span> <span class="t">Array</span>&lt;<span class="t">Point2D</span>&gt;;
+    <span class="k">private</span> <span class="k">var</span> _minuteHand <span class="k">as</span> <span class="t">Array</span>&lt;<span class="t">Point2D</span>&gt; = [[-<span class="n">5</span>, <span class="n">18</span>], [-<span class="n">3</span>, -<span class="n">104</span>], [<span class="n">3</span>, -<span class="n">104</span>], [<span class="n">5</span>, <span class="n">18</span>]] <span class="k">as</span> <span class="t">Array</span>&lt;<span class="t">Point2D</span>&gt;;</code></pre></div><p>In <code>refreshData()</code>, replace the time line with <code>_stepFraction = stepFraction();</code>, and add:</p><div class="code"><div class="code-bar"><span>Monkey C</span><button class="copy" type="button">Copy</button></div><pre><code>    <span class="c">//! Nested ifs keep the null narrowing obvious to the type checker.</span>
+    <span class="k">private</span> <span class="k">function</span> stepFraction() <span class="k">as</span> <span class="t">Float</span> {
+        <span class="k">var</span> info = <span class="t">ActivityMonitor</span>.getInfo();
+        <span class="k">var</span> steps = info.steps;
+        <span class="k">var</span> goal = info.stepGoal;
+        <span class="k">if</span> (steps != <span class="k">null</span>) {
+            <span class="k">if</span> (goal != <span class="k">null</span>) {
+                <span class="k">if</span> (goal &gt; <span class="n">0</span>) {
+                    <span class="k">var</span> fraction = steps.toFloat() / goal;
+                    <span class="k">return</span> fraction &gt; <span class="n">1.0</span> ? <span class="n">1.0</span> : fraction;
+                }
+            }
+        }
+        <span class="k">return</span> <span class="n">0.0</span>;
+    }</code></pre></div><p>In <code>drawFace()</code>, the grey circle becomes the progress ring, the placeholder time goes, and the hands go last:</p><div class="code"><div class="code-bar"><span>Monkey C</span><button class="copy" type="button">Copy</button></div><pre><code>        drawProgressRing(dc, _cx, _cy, _cx - <span class="n">6</span>, <span class="n">6</span>, _stepFraction,
+            <span class="t">Graphics</span>.<span class="t">COLOR_DK_GRAY</span>, <span class="t">Graphics</span>.<span class="t">COLOR_ORANGE</span>);
+
+        <span class="c">// … ticks, date and battery as before …</span>
+
+        <span class="c">// The minute hand ignores seconds on purpose; M4 explains why.</span>
+        <span class="k">var</span> clock = <span class="t">System</span>.getClockTime();
+        <span class="k">var</span> minuteAngle = clock.min * <span class="t">Math</span>.<span class="t">PI</span> / <span class="n">30</span>;
+        <span class="k">var</span> hourAngle = ((clock.hour % <span class="n">12</span>) + clock.min / <span class="n">60.0</span>) * <span class="t">Math</span>.<span class="t">PI</span> / <span class="n">6</span>;
+        dc.setColor(<span class="t">Graphics</span>.<span class="t">COLOR_WHITE</span>, <span class="t">Graphics</span>.<span class="t">COLOR_TRANSPARENT</span>);
+        dc.fillPolygon(rotatePoints(_hourHand, hourAngle, _cx, _cy));
+        dc.fillPolygon(rotatePoints(_minuteHand, minuteAngle, _cx, _cy));
+        dc.setColor(<span class="t">Graphics</span>.<span class="t">COLOR_ORANGE</span>, <span class="t">Graphics</span>.<span class="t">COLOR_TRANSPARENT</span>);
+        dc.fillCircle(_cx, _cy, <span class="n">7</span>);
+        dc.setColor(<span class="t">Graphics</span>.<span class="t">COLOR_BLACK</span>, <span class="t">Graphics</span>.<span class="t">COLOR_TRANSPARENT</span>);
+        dc.fillCircle(_cx, _cy, <span class="n">3</span>);</code></pre></div><p><strong>Why it's built this way:</strong></p><ul><li><p><code>clock.min / 60.0</code> is a Float division; <code>clock.min / 60</code> would always be 0 and the hour hand would jump.</p></li><li><p>Each hand is defined once and rotated every draw. One shape, any angle: that's what the rotation matrix buys.</p></li><li><p><code>steps</code> and <code>stepGoal</code> can both be null, so they go into locals before the checks. The checker narrows locals, not fields.</p></li></ul><p><strong>The guide's version:</strong> <a href="guide.html#65-the-code">6.5 The code</a> (<code>drawFace()</code> and <code>stepFraction()</code>).</p></div></section><section class="sec l3" id="sec-m4-seconds-that-survive-sleep"><div class="head"><button class="fold" type="button" aria-expanded="true" aria-label="Fold this section"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 6l4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h3 id="m4-seconds-that-survive-sleep" class="ht">M4: Seconds that survive sleep</h3><a class="anchor" href="#m4-seconds-that-survive-sleep" aria-label="Link to this section">#</a></div><div class="body"><p>New members in the view:</p><div class="code"><div class="code-bar"><span>Monkey C</span><button class="copy" type="button">Copy</button></div><pre><code>    <span class="k">private</span> <span class="k">var</span> _awake <span class="k">as</span> <span class="t">Boolean</span> = <span class="k">true</span>;
+    <span class="k">private</span> <span class="k">var</span> _partialAllowed <span class="k">as</span> <span class="t">Boolean</span> = <span class="k">true</span>;
+    <span class="c">// The seconds window at 3 o'clock: x, y, width, height.</span>
+    <span class="k">private</span> <span class="k">var</span> _secX <span class="k">as</span> <span class="t">Number</span> = <span class="n">0</span>;
+    <span class="k">private</span> <span class="k">var</span> _secY <span class="k">as</span> <span class="t">Number</span> = <span class="n">0</span>;
+    <span class="k">private</span> <span class="k">var</span> _secW <span class="k">as</span> <span class="t">Number</span> = <span class="n">0</span>;
+    <span class="k">private</span> <span class="k">var</span> _secH <span class="k">as</span> <span class="t">Number</span> = <span class="n">0</span>;</code></pre></div><p>The window is measured once, at the end of <code>onLayout()</code>:</p><div class="code"><div class="code-bar"><span>Monkey C</span><button class="copy" type="button">Copy</button></div><pre><code>        <span class="k">var</span> size = dc.getTextDimensions(<span class="s">"88"</span>, <span class="t">Graphics</span>.<span class="t">FONT_TINY</span>);
+        _secW = size[<span class="n">0</span>] + <span class="n">6</span>;
+        _secH = size[<span class="n">1</span>];
+        _secX = _cx + <span class="n">62</span>;
+        _secY = _cy - _secH / <span class="n">2</span>;</code></pre></div><p>The two update paths, the sleep callbacks and the seconds themselves:</p><div class="code"><div class="code-bar"><span>Monkey C</span><button class="copy" type="button">Copy</button></div><pre><code>    <span class="c">//! Full redraw: every second awake, once a minute asleep.</span>
+    <span class="k">function</span> onUpdate(dc <span class="k">as</span> <span class="t">Dc</span>) <span class="k">as</span> <span class="t">Void</span> {
+        dc.clearClip();
+        refreshData();
+        drawFace(dc);
+        <span class="c">// Asleep without partial updates the seconds would freeze, so hide them.</span>
+        <span class="k">if</span> (_awake || _partialAllowed) {
+            drawSeconds(dc);
+        }
+    }
+
+    <span class="c">//! Asleep only: every second, and only the window may change.</span>
+    <span class="k">function</span> onPartialUpdate(dc <span class="k">as</span> <span class="t">Dc</span>) <span class="k">as</span> <span class="t">Void</span> {
+        <span class="k">if</span> (!_partialAllowed) {
+            <span class="k">return</span>;
+        }
+        dc.setClip(_secX, _secY, _secW, _secH);
+        drawFace(dc);      <span class="c">// clipped: only the window's pixels change</span>
+        drawSeconds(dc);
+        dc.clearClip();
+    }
+
+    <span class="k">function</span> onExitSleep() <span class="k">as</span> <span class="t">Void</span> {
+        _awake = <span class="k">true</span>;
+        <span class="t">WatchUi</span>.requestUpdate();
+    }
+
+    <span class="k">function</span> onEnterSleep() <span class="k">as</span> <span class="t">Void</span> {
+        _awake = <span class="k">false</span>;
+        <span class="t">WatchUi</span>.requestUpdate();
+    }
+
+    <span class="c">//! Called by the delegate when the face goes over its power budget.</span>
+    <span class="k">function</span> disablePartialUpdates() <span class="k">as</span> <span class="t">Void</span> {
+        _partialAllowed = <span class="k">false</span>;
+    }
+
+    <span class="k">private</span> <span class="k">function</span> drawSeconds(dc <span class="k">as</span> <span class="t">Dc</span>) <span class="k">as</span> <span class="t">Void</span> {
+        dc.setColor(<span class="t">Graphics</span>.<span class="t">COLOR_ORANGE</span>, <span class="t">Graphics</span>.<span class="t">COLOR_TRANSPARENT</span>);
+        dc.drawText(_secX + _secW / <span class="n">2</span>, _cy, <span class="t">Graphics</span>.<span class="t">FONT_TINY</span>,
+            <span class="t">System</span>.getClockTime().sec.format(<span class="s">"%02d"</span>),
+            <span class="t">Graphics</span>.<span class="t">TEXT_JUSTIFY_CENTER</span> | <span class="t">Graphics</span>.<span class="t">TEXT_JUSTIFY_VCENTER</span>);
+    }</code></pre></div><p><code>source/MeridianDelegate.mc</code>:</p><div class="code"><div class="code-bar"><span>Monkey C</span><button class="copy" type="button">Copy</button></div><pre><code><span class="k">import</span> <span class="t">Toybox</span>.<span class="t">Lang</span>;
+<span class="k">import</span> <span class="t">Toybox</span>.<span class="t">System</span>;
+<span class="k">import</span> <span class="t">Toybox</span>.<span class="t">WatchUi</span>;
+
+<span class="k">class</span> <span class="t">MeridianDelegate</span> <span class="k">extends</span> <span class="t">WatchUi</span>.<span class="t">WatchFaceDelegate</span> {
+
+    <span class="k">private</span> <span class="k">var</span> _view <span class="k">as</span> <span class="t">MeridianView</span>;   <span class="c">// one-way: the view doesn't point back</span>
+
+    <span class="k">function</span> initialize(view <span class="k">as</span> <span class="t">MeridianView</span>) {
+        <span class="t">WatchFaceDelegate</span>.initialize();
+        _view = view;
+    }
+
+    <span class="k">function</span> onPowerBudgetExceeded(powerInfo <span class="k">as</span> <span class="t">WatchFacePowerInfo</span>) <span class="k">as</span> <span class="t">Void</span> {
+        <span class="t">System</span>.println(<span class="s">"Partial update over budget: "</span> + powerInfo.executionTimeAverage
+            + <span class="s">" ms average, limit "</span> + powerInfo.executionTimeLimit + <span class="s">" ms"</span>);
+        _view.disablePartialUpdates();
+    }
+}</code></pre></div><p>and <code>getInitialView()</code> hands it to the system:</p><div class="code"><div class="code-bar"><span>Monkey C</span><button class="copy" type="button">Copy</button></div><pre><code>    <span class="k">function</span> getInitialView() <span class="k">as</span> [<span class="t">Views</span>] <span class="k">or</span> [<span class="t">Views</span>, <span class="t">InputDelegates</span>] {
+        <span class="k">var</span> view = <span class="k">new</span> <span class="t">MeridianView</span>();
+        <span class="k">return</span> [view, <span class="k">new</span> <span class="t">MeridianDelegate</span>(view)];
+    }</code></pre></div><p><strong>Why it's built this way:</strong></p><ul><li><p>The partial update fetches nothing: <code>refreshData()</code> runs only in <code>onUpdate()</code>. The seconds are the one value read each second, and reading the clock is cheap.</p></li><li><p>Drawing the whole face under a clip keeps the window identical to the pixels around it, including any slice of hand or tick.</p></li><li><p>After a budget trip the face hides the seconds while asleep instead of showing a frozen number.</p></li></ul><p><strong>The guide's version:</strong> <a href="guide.html#65-the-code">6.5 The code</a>, which also has M5's heart rate and M6's settings in it.</p></div></section><section class="sec l3" id="sec-m5-heart-rate-from-a-complication"><div class="head"><button class="fold" type="button" aria-expanded="true" aria-label="Fold this section"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 6l4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h3 id="m5-heart-rate-from-a-complication" class="ht">M5: Heart rate from a complication</h3><a class="anchor" href="#m5-heart-rate-from-a-complication" aria-label="Link to this section">#</a></div><div class="body"><p>In the view, add <code>import Toybox.Complications;</code>, a member <code>private var _heartRate as String = "--";</code>, and:</p><div class="code"><div class="code-bar"><span>Monkey C</span><button class="copy" type="button">Copy</button></div><pre><code>    <span class="k">function</span> onShow() <span class="k">as</span> <span class="t">Void</span> {
+        subscribeHeartRate();
+    }
+
+    <span class="k">function</span> onHide() <span class="k">as</span> <span class="t">Void</span> {
+        <span class="k">if</span> (<span class="t">Toybox</span> <span class="k">has</span> <span class="a">:Complications</span>) {
+            <span class="t">Complications</span>.unsubscribeFromAllUpdates();
+        }
+    }
+
+    <span class="c">//! The system calls this whenever a subscribed value changes.</span>
+    <span class="k">function</span> onComplicationChanged(id <span class="k">as</span> <span class="t">Complications</span>.<span class="t">Id</span>) <span class="k">as</span> <span class="t">Void</span> {
+        <span class="k">try</span> {
+            <span class="k">var</span> value = <span class="t">Complications</span>.getComplication(id).value;
+            <span class="k">if</span> (value != <span class="k">null</span>) {
+                _heartRate = value.toString();
+            } <span class="k">else</span> {
+                _heartRate = <span class="s">"--"</span>;
+            }
+        } <span class="k">catch</span> (e <span class="k">instanceof</span> <span class="t">Complications</span>.<span class="t">ComplicationNotFoundException</span>) {
+            _heartRate = <span class="s">"--"</span>;
+        }
+    }
+
+    <span class="k">private</span> <span class="k">function</span> subscribeHeartRate() <span class="k">as</span> <span class="t">Void</span> {
+        <span class="k">if</span> (<span class="t">Toybox</span> <span class="k">has</span> <span class="a">:Complications</span>) {
+            <span class="t">Complications</span>.registerComplicationChangeCallback(method<span class="a">(:onComplicationChanged)</span>);
+            <span class="k">try</span> {
+                <span class="t">Complications</span>.subscribeToUpdates(
+                    <span class="k">new</span> <span class="t">Complications</span>.<span class="t">Id</span>(<span class="t">Complications</span>.<span class="t">COMPLICATION_TYPE_HEART_RATE</span>));
+            } <span class="k">catch</span> (e) {
+                _heartRate = <span class="s">"--"</span>;
+            }
+        }
+    }</code></pre></div><p>In <code>drawFace()</code>, next to the date and battery:</p><div class="code"><div class="code-bar"><span>Monkey C</span><button class="copy" type="button">Copy</button></div><pre><code>        dc.drawText(_cx, _cy + <span class="n">72</span>, <span class="t">Graphics</span>.<span class="t">FONT_TINY</span>, <span class="s">"HR "</span> + _heartRate,
+            <span class="t">Graphics</span>.<span class="t">TEXT_JUSTIFY_CENTER</span> | <span class="t">Graphics</span>.<span class="t">TEXT_JUSTIFY_VCENTER</span>);</code></pre></div><p><strong>Why it's built this way:</strong></p><ul><li><p>The callback only stores text. Drawing still happens in <code>onUpdate()</code>, at the next redraw.</p></li><li><p><code>Toybox has :Complications</code> keeps the face running on watches without the module.</p></li><li><p>Subscribing in <code>onShow()</code> and unsubscribing in <code>onHide()</code> means nothing is delivered to a face that isn't showing.</p></li></ul><p><strong>The guide's version:</strong> <a href="guide.html#65-the-code">6.5 The code</a>.</p></div></section><section class="sec l3" id="sec-m6-settings-two-ways"><div class="head"><button class="fold" type="button" aria-expanded="true" aria-label="Fold this section"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 6l4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h3 id="m6-settings-two-ways" class="ht">M6: Settings, two ways</h3><a class="anchor" href="#m6-settings-two-ways" aria-label="Link to this section">#</a></div><div class="body"><p>After M6 your project matches the guide's finished Meridian, so the full code is there: <a href="guide.html#65-the-code">6.5 The code</a> for the app, view and delegate, and <a href="guide.html#66-settings-two-ways">6.6 Settings, two ways</a> for <code>properties.xml</code>, <code>settings.xml</code>, <code>MeridianSettings.mc</code>, <code>MeridianSettingsMenu.mc</code> and the strings. Compared with your M5:</p><ul><li><p>Every <code>Graphics.COLOR_ORANGE</code> in the view becomes <code>MeridianSettings.accent</code>.</p></li><li><p><code>onUpdate()</code> and <code>onPartialUpdate()</code> also check <code>MeridianSettings.showSeconds</code>.</p></li><li><p>The app class calls <code>MeridianSettings.load()</code> in <code>getInitialView()</code>, returns the menu from <code>getSettingsView()</code>, and reloads and redraws in <code>onSettingsChanged()</code>.</p></li></ul><p><strong>Why it's built this way:</strong></p><ul><li><p>One module owns the values, so drawing never reads <code>Properties</code>, which would be a file read every second.</p></li><li><p>The on-device menu is built in code, so the accent item's sub-label can show the live value.</p></li><li><p>Changes your own code makes with <code>setValue()</code> don't call <code>onSettingsChanged()</code>; the menu delegate calls <code>requestUpdate()</code> itself.</p></li></ul></div></section><section class="sec l3" id="sec-m7-optional-cheaper-partial-updates"><div class="head"><button class="fold" type="button" aria-expanded="true" aria-label="Fold this section"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 6l4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h3 id="m7-optional-cheaper-partial-updates" class="ht">M7 (optional): Cheaper partial updates</h3><a class="anchor" href="#m7-optional-cheaper-partial-updates" aria-label="Link to this section">#</a></div><div class="body"><p>This is exercise 1 in the guide's <a href="guide.html#solutions-to-67">Solutions to 6.7</a>: a <code>BufferedBitmapReference</code> member, the dial drawn into it once at the end of <code>onLayout()</code>, and <code>drawFace()</code> starting with <code>dc.drawBitmap(0, 0, dial)</code> before the coloured part of the ring. The <code>else</code> branch there keeps the face working if the buffer couldn't be made.</p></div></section></div></section><section class="sec l2" id="sec-zonering"><div class="head"><button class="fold" type="button" aria-expanded="true" aria-label="Fold this section"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 6l4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h2 id="zonering" class="ht">ZoneRing</h2><a class="anchor" href="#zonering" aria-label="Link to this section">#</a></div><div class="body"><section class="sec l3" id="sec-z1-a-one-number-field"><div class="head"><button class="fold" type="button" aria-expanded="true" aria-label="Fold this section"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 6l4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h3 id="z1-a-one-number-field" class="ht">Z1: A one-number field</h3><a class="anchor" href="#z1-a-one-number-field" aria-label="Link to this section">#</a></div><div class="body"><p><code>source/ZoneRingView.mc</code>:</p><div class="code"><div class="code-bar"><span>Monkey C</span><button class="copy" type="button">Copy</button></div><pre><code><span class="k">import</span> <span class="t">Toybox</span>.<span class="t">Activity</span>;
+<span class="k">import</span> <span class="t">Toybox</span>.<span class="t">Lang</span>;
+<span class="k">import</span> <span class="t">Toybox</span>.<span class="t">Time</span>;
+<span class="k">import</span> <span class="t">Toybox</span>.<span class="t">WatchUi</span>;
+
+<span class="k">class</span> <span class="t">ZoneRingView</span> <span class="k">extends</span> <span class="t">WatchUi</span>.<span class="t">SimpleDataField</span> {
+
+    <span class="k">function</span> initialize() {
+        <span class="t">SimpleDataField</span>.initialize();
+        label = <span class="s">"HR"</span>;   <span class="c">// the small title the watch draws above the value</span>
+    }
+
+    <span class="c">//! A number, a Duration, a String, or null for "--".</span>
+    <span class="k">function</span> compute(info <span class="k">as</span> <span class="t">Activity</span>.<span class="t">Info</span>) <span class="k">as</span> <span class="t">Numeric</span> <span class="k">or</span> <span class="t">Time</span>.<span class="t">Duration</span> <span class="k">or</span> <span class="t">String</span> <span class="k">or</span> <span class="t">Null</span> {
+        <span class="k">return</span> info.currentHeartRate;   <span class="c">// null until the sensor has a reading</span>
+    }
+}</code></pre></div><p><strong>Why it's built this way:</strong> <code>currentHeartRate</code> is already <code>Number?</code>, and null is exactly what makes the watch draw <code>--</code>, so no check is needed. The template's app class can stay as it is: it returns the view and no delegate, because a data field never gets button input.</p><p><strong>The guide's version:</strong> <a href="guide.html#72-the-short-way-simpledatafield">7.2 The short way: SimpleDataField</a>.</p></div></section><section class="sec l3" id="sec-z2-zone-maths-tests-first"><div class="head"><button class="fold" type="button" aria-expanded="true" aria-label="Fold this section"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 6l4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h3 id="z2-zone-maths-tests-first" class="ht">Z2: Zone maths, tests first</h3><a class="anchor" href="#z2-zone-maths-tests-first" aria-label="Link to this section">#</a></div><div class="body"><p><code>ZoneMath.mc</code> is the guide's <a href="guide.html#76-part-1-the-zone-maths">7.6 Part 1: the zone maths</a> listing. A different version that passes these tests is just as right. <code>source/ZoneMathTests.mc</code>:</p><div class="code"><div class="code-bar"><span>Monkey C</span><button class="copy" type="button">Copy</button></div><pre><code><span class="k">import</span> <span class="t">Toybox</span>.<span class="t">Lang</span>;
+<span class="k">import</span> <span class="t">Toybox</span>.<span class="t">Test</span>;
+
+<span class="c">// Round-number zones keep every expected value exact in floating point.</span>
+
+<span class="a">(:test)</span>
+<span class="k">function</span> zoneValueInsideZones(logger <span class="k">as</span> <span class="t">Logger</span>) <span class="k">as</span> <span class="t">Boolean</span> {
+    <span class="k">var</span> zones = [<span class="n">100</span>, <span class="n">120</span>, <span class="n">140</span>, <span class="n">160</span>, <span class="n">180</span>, <span class="n">200</span>] <span class="k">as</span> <span class="t">Array</span>&lt;<span class="t">Number</span>&gt;;
+    <span class="t">Test</span>.assertEqual(<span class="t">ZoneMath</span>.zoneValue(<span class="n">100</span>, zones), <span class="n">1.0</span>);    <span class="c">// bottom of zone 1</span>
+    <span class="t">Test</span>.assertEqual(<span class="t">ZoneMath</span>.zoneValue(<span class="n">125</span>, zones), <span class="n">2.25</span>);   <span class="c">// a quarter into zone 2</span>
+    <span class="t">Test</span>.assertEqual(<span class="t">ZoneMath</span>.zoneValue(<span class="n">170</span>, zones), <span class="n">4.5</span>);    <span class="c">// halfway through zone 4</span>
+    <span class="k">return</span> <span class="k">true</span>;
+}
+
+<span class="a">(:test)</span>
+<span class="k">function</span> zoneValueAtTheEdges(logger <span class="k">as</span> <span class="t">Logger</span>) <span class="k">as</span> <span class="t">Boolean</span> {
+    <span class="k">var</span> zones = [<span class="n">100</span>, <span class="n">120</span>, <span class="n">140</span>, <span class="n">160</span>, <span class="n">180</span>, <span class="n">200</span>] <span class="k">as</span> <span class="t">Array</span>&lt;<span class="t">Number</span>&gt;;
+    <span class="t">Test</span>.assertEqual(<span class="t">ZoneMath</span>.zoneValue(<span class="n">90</span>, zones), <span class="n">0.9</span>);     <span class="c">// below zone 1</span>
+    <span class="t">Test</span>.assertEqual(<span class="t">ZoneMath</span>.zoneValue(<span class="n">200</span>, zones), <span class="n">5.99</span>);   <span class="c">// the top of zone 5 is capped</span>
+    <span class="t">Test</span>.assertEqual(<span class="t">ZoneMath</span>.zoneValue(<span class="n">210</span>, zones), <span class="n">5.99</span>);
+    <span class="t">Test</span>.assertEqual(<span class="t">ZoneMath</span>.zoneValue(<span class="n">0</span>, zones), <span class="n">0.0</span>);      <span class="c">// no heart rate</span>
+    <span class="t">Test</span>.assertEqual(<span class="t">ZoneMath</span>.zoneValue(<span class="n">150</span>, [<span class="n">100</span>, <span class="n">120</span>] <span class="k">as</span> <span class="t">Array</span>&lt;<span class="t">Number</span>&gt;), <span class="n">0.0</span>);   <span class="c">// broken zones</span>
+    <span class="k">return</span> <span class="k">true</span>;
+}
+
+<span class="a">(:test)</span>
+<span class="k">function</span> gaugeAndText(logger <span class="k">as</span> <span class="t">Logger</span>) <span class="k">as</span> <span class="t">Boolean</span> {
+    <span class="t">Test</span>.assertEqual(<span class="t">ZoneMath</span>.gaugeFraction(<span class="n">1.0</span>), <span class="n">0.0</span>);
+    <span class="t">Test</span>.assertEqual(<span class="t">ZoneMath</span>.gaugeFraction(<span class="n">3.5</span>), <span class="n">0.5</span>);
+    <span class="t">Test</span>.assertEqual(<span class="t">ZoneMath</span>.gaugeFraction(<span class="n">0.5</span>), <span class="n">0.0</span>);       <span class="c">// clamped at the bottom</span>
+    <span class="t">Test</span>.assertEqual(<span class="t">ZoneMath</span>.minutesText(<span class="n">725000</span>), <span class="s">"12:05"</span>);
+    <span class="k">return</span> <span class="k">true</span>;
+}</code></pre></div><p>The test at exactly 200 is the one that catches <code>&lt;=</code>: with it, 200 falls inside zone 5 and gives 6.0 instead of 5.99.</p><p>The field itself, still a <code>SimpleDataField</code> (add <code>import Toybox.UserProfile;</code>):</p><div class="code"><div class="code-bar"><span>Monkey C</span><button class="copy" type="button">Copy</button></div><pre><code><span class="k">class</span> <span class="t">ZoneRingView</span> <span class="k">extends</span> <span class="t">WatchUi</span>.<span class="t">SimpleDataField</span> {
+
+    <span class="k">private</span> <span class="k">var</span> _zones <span class="k">as</span> <span class="t">Array</span>&lt;<span class="t">Number</span>&gt;? = <span class="k">null</span>;
+
+    <span class="k">function</span> initialize() {
+        <span class="t">SimpleDataField</span>.initialize();
+        label = <span class="s">"HR"</span>;
+        _zones = <span class="t">UserProfile</span>.getHeartRateZones(<span class="t">UserProfile</span>.getCurrentSport());
+    }
+
+    <span class="k">function</span> compute(info <span class="k">as</span> <span class="t">Activity</span>.<span class="t">Info</span>) <span class="k">as</span> <span class="t">Numeric</span> <span class="k">or</span> <span class="t">Time</span>.<span class="t">Duration</span> <span class="k">or</span> <span class="t">String</span> <span class="k">or</span> <span class="t">Null</span> {
+        <span class="k">var</span> hr = info.currentHeartRate;
+        <span class="k">var</span> zones = _zones;   <span class="c">// a local, so the checker can narrow it</span>
+        <span class="k">if</span> (hr == <span class="k">null</span>) {
+            <span class="k">return</span> <span class="k">null</span>;
+        }
+        <span class="k">if</span> (zones == <span class="k">null</span>) {
+            <span class="k">return</span> hr;
+        }
+        <span class="k">return</span> hr.toString() + <span class="s">" Z"</span> + <span class="t">ZoneMath</span>.zoneValue(hr, zones).format(<span class="s">"%.1f"</span>);
+    }
+}</code></pre></div><p>and the permission in <code>manifest.xml</code>:</p><div class="code"><div class="code-bar"><span>XML</span><button class="copy" type="button">Copy</button></div><pre><code><span class="x">&lt;iq:permissions</span><span class="x">&gt;</span>
+    <span class="x">&lt;iq:uses-permission</span> <span class="v">id</span>=<span class="s">"UserProfile"</span><span class="x">/&gt;</span>
+<span class="x">&lt;/iq:permissions</span><span class="x">&gt;</span></code></pre></div><p><strong>Why it's built this way:</strong> the maths has no idea where heart rates come from, so a test can feed it any number. The field only glues sensor, profile and maths together.</p></div></section><section class="sec l3" id="sec-z3-a-full-datafield-that-tracks-hard-time"><div class="head"><button class="fold" type="button" aria-expanded="true" aria-label="Fold this section"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 6l4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h3 id="z3-a-full-datafield-that-tracks-hard-time" class="ht">Z3: A full DataField that tracks hard time</h3><a class="anchor" href="#z3-a-full-datafield-that-tracks-hard-time" aria-label="Link to this section">#</a></div><div class="body"><p><code>source/ZoneRingView.mc</code>, replaced:</p><div class="code"><div class="code-bar"><span>Monkey C</span><button class="copy" type="button">Copy</button></div><pre><code><span class="k">import</span> <span class="t">Toybox</span>.<span class="t">Activity</span>;
+<span class="k">import</span> <span class="t">Toybox</span>.<span class="t">Graphics</span>;
+<span class="k">import</span> <span class="t">Toybox</span>.<span class="t">Lang</span>;
+<span class="k">import</span> <span class="t">Toybox</span>.<span class="t">UserProfile</span>;
+<span class="k">import</span> <span class="t">Toybox</span>.<span class="t">WatchUi</span>;
+
+<span class="c">//! Zone 4 and up counts as hard time.</span>
+<span class="k">const</span> <span class="t">HARD_ZONE</span> = <span class="n">4.0</span>;
+
+<span class="k">class</span> <span class="t">ZoneRingView</span> <span class="k">extends</span> <span class="t">WatchUi</span>.<span class="t">DataField</span> {
+
+    <span class="c">// Results from compute(), read by onUpdate(). Each has a starting value,</span>
+    <span class="c">// because nothing promises compute() runs before the first onUpdate().</span>
+    <span class="k">private</span> <span class="k">var</span> _hr <span class="k">as</span> <span class="t">Number</span>? = <span class="k">null</span>;
+    <span class="k">private</span> <span class="k">var</span> _zone <span class="k">as</span> <span class="t">Float</span> = <span class="n">0.0</span>;
+    <span class="k">private</span> <span class="k">var</span> _zones <span class="k">as</span> <span class="t">Array</span>&lt;<span class="t">Number</span>&gt;? = <span class="k">null</span>;
+    <span class="k">private</span> <span class="k">var</span> _hardMs <span class="k">as</span> <span class="t">Number</span> = <span class="n">0</span>;
+    <span class="k">private</span> <span class="k">var</span> _lastTimerMs <span class="k">as</span> <span class="t">Number</span> = <span class="n">0</span>;
+
+    <span class="k">function</span> initialize() {
+        <span class="t">DataField</span>.initialize();
+        loadZones();
+    }
+
+    <span class="k">private</span> <span class="k">function</span> loadZones() <span class="k">as</span> <span class="t">Void</span> {
+        _zones = <span class="t">UserProfile</span>.getHeartRateZones(<span class="t">UserProfile</span>.getCurrentSport());
+    }
+
+    <span class="c">//! About once a second, even when the field isn't on screen.</span>
+    <span class="k">function</span> compute(info <span class="k">as</span> <span class="t">Activity</span>.<span class="t">Info</span>) <span class="k">as</span> <span class="t">Void</span> {
+        <span class="k">var</span> hr = info.currentHeartRate;
+        <span class="k">var</span> zones = _zones;
+        <span class="k">var</span> zone = <span class="n">0.0</span>;
+        <span class="k">if</span> (hr != <span class="k">null</span>) {
+            <span class="k">if</span> (zones != <span class="k">null</span>) {
+                zone = <span class="t">ZoneMath</span>.zoneValue(hr, zones);
+            }
+        }
+        _hr = hr;
+        _zone = zone;
+
+        <span class="c">// timerTime stands still while paused, so pauses never count.</span>
+        <span class="c">// A jump of 5 s or more (added mid-activity, or a reset) is ignored.</span>
+        <span class="k">var</span> timerMs = info.timerTime;
+        <span class="k">if</span> (timerMs != <span class="k">null</span>) {
+            <span class="k">var</span> delta = timerMs - _lastTimerMs;
+            <span class="k">if</span> (delta &gt; <span class="n">0</span> &amp;&amp; delta &lt; <span class="n">5000</span> &amp;&amp; zone &gt;= <span class="t">HARD_ZONE</span>) {
+                _hardMs += delta;
+            }
+            _lastTimerMs = timerMs;
+        }
+    }
+
+    <span class="k">function</span> onTimerStart() <span class="k">as</span> <span class="t">Void</span> {
+        loadZones();
+    }
+
+    <span class="k">function</span> onTimerReset() <span class="k">as</span> <span class="t">Void</span> {
+        _hardMs = <span class="n">0</span>;
+        _lastTimerMs = <span class="n">0</span>;
+    }
+
+    <span class="k">function</span> onUpdate(dc <span class="k">as</span> <span class="t">Dc</span>) <span class="k">as</span> <span class="t">Void</span> {
+        <span class="k">var</span> bg = getBackgroundColor();
+        <span class="k">var</span> fg = <span class="t">Graphics</span>.<span class="t">COLOR_WHITE</span>;
+        <span class="k">if</span> (bg == <span class="t">Graphics</span>.<span class="t">COLOR_WHITE</span>) {
+            fg = <span class="t">Graphics</span>.<span class="t">COLOR_BLACK</span>;
+        }
+        dc.setColor(fg, bg);
+        dc.clear();
+        <span class="k">var</span> cx = dc.getWidth() / <span class="n">2</span>;
+        <span class="k">var</span> cy = dc.getHeight() / <span class="n">2</span>;
+        dc.setColor(fg, <span class="t">Graphics</span>.<span class="t">COLOR_TRANSPARENT</span>);
+        dc.drawText(cx, cy - <span class="n">25</span>, <span class="t">Graphics</span>.<span class="t">FONT_NUMBER_MEDIUM</span>, hrText(),
+            <span class="t">Graphics</span>.<span class="t">TEXT_JUSTIFY_CENTER</span> | <span class="t">Graphics</span>.<span class="t">TEXT_JUSTIFY_VCENTER</span>);
+        dc.setColor(<span class="t">ZoneMath</span>.colorFor(_zone), <span class="t">Graphics</span>.<span class="t">COLOR_TRANSPARENT</span>);
+        dc.drawText(cx, cy + <span class="n">15</span>, <span class="t">Graphics</span>.<span class="t">FONT_SMALL</span>, zoneText(),
+            <span class="t">Graphics</span>.<span class="t">TEXT_JUSTIFY_CENTER</span> | <span class="t">Graphics</span>.<span class="t">TEXT_JUSTIFY_VCENTER</span>);
+        dc.setColor(fg, <span class="t">Graphics</span>.<span class="t">COLOR_TRANSPARENT</span>);
+        dc.drawText(cx, cy + <span class="n">45</span>, <span class="t">Graphics</span>.<span class="t">FONT_XTINY</span>, <span class="s">"Z4+ "</span> + <span class="t">ZoneMath</span>.minutesText(_hardMs),
+            <span class="t">Graphics</span>.<span class="t">TEXT_JUSTIFY_CENTER</span> | <span class="t">Graphics</span>.<span class="t">TEXT_JUSTIFY_VCENTER</span>);
+    }
+
+    <span class="k">private</span> <span class="k">function</span> hrText() <span class="k">as</span> <span class="t">String</span> {
+        <span class="k">var</span> hr = _hr;
+        <span class="k">if</span> (hr == <span class="k">null</span>) {
+            <span class="k">return</span> <span class="s">"--"</span>;
+        }
+        <span class="k">return</span> hr.toString();
+    }
+
+    <span class="k">private</span> <span class="k">function</span> zoneText() <span class="k">as</span> <span class="t">String</span> {
+        <span class="k">if</span> (_hr == <span class="k">null</span>) {
+            <span class="k">return</span> <span class="s">"Z-"</span>;
+        }
+        <span class="k">return</span> <span class="s">"Z"</span> + _zone.format(<span class="s">"%.1f"</span>);
+    }
+}</code></pre></div><p><strong>Why it's built this way:</strong></p><ul><li><p><code>compute()</code> and <code>onUpdate()</code> are called separately and in no promised order, so all state lives in members with starting values.</p></li><li><p>Measuring how far the activity timer moved is exact; counting calls is not.</p></li><li><p>The nested ifs around <code>hr</code> and <code>zones</code> make the narrowing certain. The <code>&amp;&amp;</code> in the timer test is fine, because no null check depends on it.</p></li></ul><p><strong>The guide's version:</strong> the top half of <code>ZoneRingView.mc</code> in <a href="guide.html#77-part-2-compute-and-the-timer">7.7 Part 2: compute() and the timer</a>, which also has Z5's FIT fields.</p></div></section><section class="sec l3" id="sec-z4-draw-for-every-slot"><div class="head"><button class="fold" type="button" aria-expanded="true" aria-label="Fold this section"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 6l4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h3 id="z4-draw-for-every-slot" class="ht">Z4: Draw for every slot</h3><a class="anchor" href="#z4-draw-for-every-slot" aria-label="Link to this section">#</a></div><div class="body"><p>Copy <code>Geometry.mc</code> from Meridian for <code>clockPoint()</code>. Then Z3's <code>onUpdate()</code> gives way to the bottom half of the guide's <code>ZoneRingView.mc</code> in <a href="guide.html#78-part-3-drawing-for-every-slot">7.8 Part 3: drawing for every slot</a>: a dispatcher <code>onUpdate()</code>, <code>drawGauge()</code>, <code>drawBar()</code>, <code>pickNumberFont()</code> and <code>wrapDegrees()</code>. It needs two more members, set once in <code>initialize()</code>:</p><div class="code"><div class="code-bar"><span>Monkey C</span><button class="copy" type="button">Copy</button></div><pre><code>    <span class="k">private</span> <span class="k">var</span> _screenW <span class="k">as</span> <span class="t">Number</span>;
+    <span class="k">private</span> <span class="k">var</span> _screenH <span class="k">as</span> <span class="t">Number</span>;
+
+    <span class="c">// in initialize():</span>
+        <span class="k">var</span> screen = <span class="t">System</span>.getDeviceSettings();
+        _screenW = screen.screenWidth;
+        _screenH = screen.screenHeight;</code></pre></div><p>and <code>import Toybox.Math;</code> and <code>import Toybox.System;</code>.</p><p><strong>Why it's built this way:</strong></p><ul><li><p>The screen size never changes, so it's kept; the slot size can, so it's read from <code>dc</code> on every draw.</p></li><li><p>The gauge runs 270°, so each zone gets 54°. Arcs use <code>drawArc()</code>'s convention, the marker uses <code>clockPoint()</code>'s; the comments in 7.8 say which is which at every use.</p></li><li><p><code>pickNumberFont()</code> measures fonts with <code>getFontHeight()</code> instead of guessing sizes per layout.</p></li></ul></div></section><section class="sec l3" id="sec-z5-write-to-the-fit-file-then-run-it-for-real"><div class="head"><button class="fold" type="button" aria-expanded="true" aria-label="Fold this section"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 6l4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h3 id="z5-write-to-the-fit-file-then-run-it-for-real" class="ht">Z5: Write to the FIT file, then run it for real</h3><a class="anchor" href="#z5-write-to-the-fit-file-then-run-it-for-real" aria-label="Link to this section">#</a></div><div class="body"><p>Your finished ZoneRing matches the guide's. The manifest, strings and <code>resources/fit/fit_contributions.xml</code> are in <a href="guide.html#75-the-project-files">7.5 The project files</a>, and the FIT code in <a href="guide.html#77-part-2-compute-and-the-timer">7.7 Part 2: compute() and the timer</a>. Compared with your Z4:</p><ul><li><p>Two file-level constants, <code>ZONE_FIELD_ID = 0</code> and <code>HARD_FIELD_ID = 1</code>, matching the <code>id</code>s in the XML.</p></li><li><p>Two members of type <code>FitContributor.Field</code>, made in <code>initialize()</code> with <code>createField()</code>: <code>hr_zone</code> as <code>DATA_TYPE_FLOAT</code> on <code>MESG_TYPE_RECORD</code>, and <code>zone4_minutes</code> as <code>DATA_TYPE_FLOAT</code> on <code>MESG_TYPE_SESSION</code>.</p></li><li><p><code>setData()</code> on the zone field in every <code>compute()</code>, on the minutes field whenever <code>_hardMs</code> grows, and back to 0.0 in <code>onTimerReset()</code>.</p></li><li><p><code>&lt;iq:uses-permission id="FitContributor"/&gt;</code> next to <code>UserProfile</code>.</p></li></ul><p><strong>Why it's built this way:</strong></p><ul><li><p>Field ids are part of the app's contract with Garmin Connect: keep them the same in every version so charts stay comparable.</p></li><li><p><code>DATA_TYPE_FLOAT</code> costs 4 bytes per message; space for developer fields is shared by every Connect IQ app in the activity.</p></li><li><p>Monkey Graph reads the labels from your <code>.iq</code>, which is why it works for a sideloaded field when Garmin Connect doesn't (<a href="guide.html#79-part-4-writing-to-the-fit-file">7.9</a>, "The catch").</p></li></ul></div></section></div></section><section class="sec l2" id="sec-setlog"><div class="head"><button class="fold" type="button" aria-expanded="true" aria-label="Fold this section"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 6l4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h2 id="setlog" class="ht">SetLog</h2><a class="anchor" href="#setlog" aria-label="Link to this section">#</a></div><div class="body"><p>The guide builds SetLog over Modules 9 to 16, in the same order as these steps, so most answers are its code. Each solution below says what a good answer has, gives the code the guide doesn't have, and names the guide sections with the rest.</p><section class="sec l3" id="sec-s1-the-model-tests-first"><div class="head"><button class="fold" type="button" aria-expanded="true" aria-label="Fold this section"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 6l4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h3 id="s1-the-model-tests-first" class="ht">S1: The model, tests first</h3><a class="anchor" href="#s1-the-model-tests-first" aria-label="Link to this section">#</a></div><div class="body"><p><strong>What a good solution has:</strong> one <code>Workout</code> class whose every action starts with a state check and returns early; <code>pause()</code> stores the state it came from; the sets are tuples; nothing else assigns to <code>state</code> or <code>sets</code>.</p><p><strong>The model</strong> is the guide's <code>Workout.mc</code> from <a href="guide.html#94-the-model-workoutmc">9.4 The model: Workout.mc</a>, with one change: its <code>discard()</code> doesn't check the state. Start it with <code>if (state != STATE_PAUSED) { return; }</code> so it matches the table. Its "new workout" action is called <code>reset()</code>.</p><p><strong>The exercise list</strong>, <code>source/Exercises.mc</code> (the guide copies its version from the companion repo):</p><div class="code"><div class="code-bar"><span>Monkey C</span><button class="copy" type="button">Copy</button></div><pre><code><span class="k">import</span> <span class="t">Toybox</span>.<span class="t">Lang</span>;
+<span class="k">import</span> <span class="t">Toybox</span>.<span class="t">WatchUi</span>;
+
+<span class="c">//! The exercise names, loaded from string resources the first time they're asked for.</span>
+<span class="k">module</span> <span class="t">Exercises</span> {
+
+    <span class="k">var</span> _names <span class="k">as</span> <span class="t">Array</span>&lt;<span class="t">String</span>&gt;? = <span class="k">null</span>;
+
+    <span class="k">function</span> names() <span class="k">as</span> <span class="t">Array</span>&lt;<span class="t">String</span>&gt; {
+        <span class="k">var</span> names = _names;
+        <span class="k">if</span> (names == <span class="k">null</span>) {
+            <span class="k">var</span> ids = [<span class="t">Rez</span>.<span class="t">Strings</span>.<span class="t">ExSquat</span>, <span class="t">Rez</span>.<span class="t">Strings</span>.<span class="t">ExBench</span>, <span class="t">Rez</span>.<span class="t">Strings</span>.<span class="t">ExDeadlift</span>,
+                       <span class="t">Rez</span>.<span class="t">Strings</span>.<span class="t">ExPress</span>, <span class="t">Rez</span>.<span class="t">Strings</span>.<span class="t">ExRow</span>, <span class="t">Rez</span>.<span class="t">Strings</span>.<span class="t">ExPullUp</span>,
+                       <span class="t">Rez</span>.<span class="t">Strings</span>.<span class="t">ExDip</span>, <span class="t">Rez</span>.<span class="t">Strings</span>.<span class="t">ExLunge</span>] <span class="k">as</span> <span class="t">Array</span>&lt;<span class="t">ResourceId</span>&gt;;
+            names = [] <span class="k">as</span> <span class="t">Array</span>&lt;<span class="t">String</span>&gt;;
+            <span class="k">for</span> (<span class="k">var</span> i = <span class="n">0</span>; i &lt; ids.size(); i++) {
+                names.add(<span class="t">WatchUi</span>.loadResource(ids[i]) <span class="k">as</span> <span class="t">String</span>);
+            }
+            _names = names;
+        }
+        <span class="k">return</span> names;
+    }
+
+    <span class="k">function</span> count() <span class="k">as</span> <span class="t">Number</span> {
+        <span class="k">return</span> names().size();
+    }
+
+    <span class="k">function</span> name(index <span class="k">as</span> <span class="t">Number</span>) <span class="k">as</span> <span class="t">String</span> {
+        <span class="k">return</span> names()[index];
+    }
+}</code></pre></div><p>with one string per exercise in <code>strings.xml</code>, such as <code>&lt;string id="ExSquat"&gt;Squat&lt;/string&gt;</code>.</p><p><strong>The tests</strong>, <code>source/SetLogTests.mc</code>:</p><div class="code"><div class="code-bar"><span>Monkey C</span><button class="copy" type="button">Copy</button></div><pre><code><span class="k">import</span> <span class="t">Toybox</span>.<span class="t">Lang</span>;
+<span class="k">import</span> <span class="t">Toybox</span>.<span class="t">Test</span>;
+
+<span class="a">(:test)</span>
+<span class="k">function</span> readyLiftingResting(logger <span class="k">as</span> <span class="t">Logger</span>) <span class="k">as</span> <span class="t">Boolean</span> {
+    <span class="k">var</span> w = <span class="k">new</span> <span class="t">Workout</span>();
+    <span class="t">Test</span>.assertEqual(w.state, <span class="t">STATE_READY</span>);
+    w.logSet(<span class="n">8</span>, <span class="n">20.0</span>);                        <span class="c">// not allowed in READY</span>
+    <span class="t">Test</span>.assertEqual(w.sets.size(), <span class="n">0</span>);
+    w.start();
+    <span class="t">Test</span>.assertEqual(w.state, <span class="t">STATE_LIFTING</span>);
+    w.logSet(<span class="n">8</span>, <span class="n">20.0</span>);
+    <span class="t">Test</span>.assertEqual(w.state, <span class="t">STATE_RESTING</span>);
+    <span class="t">Test</span>.assertEqual(w.volumeKg, <span class="n">160.0</span>);
+    w.endRest();
+    <span class="t">Test</span>.assertEqual(w.state, <span class="t">STATE_LIFTING</span>);
+    <span class="k">return</span> <span class="k">true</span>;
+}
+
+<span class="a">(:test)</span>
+<span class="k">function</span> pauseResumesWhereItWas(logger <span class="k">as</span> <span class="t">Logger</span>) <span class="k">as</span> <span class="t">Boolean</span> {
+    <span class="k">var</span> w = <span class="k">new</span> <span class="t">Workout</span>();
+    w.start();
+    w.logSet(<span class="n">5</span>, <span class="n">100.0</span>);                       <span class="c">// now RESTING</span>
+    w.pause();
+    <span class="t">Test</span>.assertEqual(w.state, <span class="t">STATE_PAUSED</span>);
+    w.logSet(<span class="n">5</span>, <span class="n">100.0</span>);                       <span class="c">// ignored while paused</span>
+    <span class="t">Test</span>.assertEqual(w.sets.size(), <span class="n">1</span>);
+    w.resume();
+    <span class="t">Test</span>.assertEqual(w.state, <span class="t">STATE_RESTING</span>);
+    <span class="k">return</span> <span class="k">true</span>;
+}
+
+<span class="a">(:test)</span>
+<span class="k">function</span> saveDiscardAndReset(logger <span class="k">as</span> <span class="t">Logger</span>) <span class="k">as</span> <span class="t">Boolean</span> {
+    <span class="k">var</span> w = <span class="k">new</span> <span class="t">Workout</span>();
+    w.save();                                 <span class="c">// not allowed in READY</span>
+    <span class="t">Test</span>.assertEqual(w.state, <span class="t">STATE_READY</span>);
+    w.start();
+    w.pause();
+    w.save();
+    <span class="t">Test</span>.assertEqual(w.state, <span class="t">STATE_DONE</span>);
+    <span class="t">Test</span>.assertNotEqual(w.lastSummary, <span class="k">null</span>);
+    w.reset();
+    <span class="t">Test</span>.assertEqual(w.state, <span class="t">STATE_READY</span>);
+    w.discard();                              <span class="c">// not allowed in READY</span>
+    <span class="t">Test</span>.assertEqual(w.state, <span class="t">STATE_READY</span>);
+    w.start();
+    w.pause();
+    w.discard();
+    <span class="t">Test</span>.assertEqual(w.state, <span class="t">STATE_DONE</span>);
+    <span class="t">Test</span>.assertEqual(w.lastSummary, <span class="k">null</span>);
+    <span class="k">return</span> <span class="k">true</span>;
+}
+
+<span class="a">(:test)</span>
+<span class="k">function</span> exerciseWrapsBothWays(logger <span class="k">as</span> <span class="t">Logger</span>) <span class="k">as</span> <span class="t">Boolean</span> {
+    <span class="k">var</span> w = <span class="k">new</span> <span class="t">Workout</span>();
+    w.changeExercise(-<span class="n">1</span>);
+    <span class="t">Test</span>.assertEqual(w.exercise, <span class="t">Exercises</span>.count() - <span class="n">1</span>);
+    w.changeExercise(<span class="n">1</span>);
+    <span class="t">Test</span>.assertEqual(w.exercise, <span class="n">0</span>);
+    <span class="k">return</span> <span class="k">true</span>;
+}</code></pre></div></div></section><section class="sec l3" id="sec-s2-the-main-screen-and-the-buttons"><div class="head"><button class="fold" type="button" aria-expanded="true" aria-label="Fold this section"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 6l4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h3 id="s2-the-main-screen-and-the-buttons" class="ht">S2: The main screen and the buttons</h3><a class="anchor" href="#s2-the-main-screen-and-the-buttons" aria-label="Link to this section">#</a></div><div class="body"><p><strong>What a good solution has:</strong> one view with a private drawing function per state and a <code>switch</code> with a <code>default</code>; positions as percentages of the height; a delegate that reads START and BACK in <code>onKey()</code>, swallows a right swipe only during a workout, and returns <code>false</code> for BACK in READY and DONE.</p><p><strong>The guide's code:</strong> the view in <a href="guide.html#95-the-main-view-setlogviewmc">9.5</a> is called <code>SetLogView.mc</code> and the delegate is <a href="guide.html#96-input-setlogdelegatemc">9.6 Input: SetLogDelegate.mc</a>; the app class shares one <code>Workout</code> between them. Until S3, three lines in 9.6's delegate are placeholders and <code>onMenu()</code> is left out:</p><div class="code"><div class="code-bar"><span>Monkey C</span><button class="copy" type="button">Copy</button></div><pre><code>            <span class="k">case</span> <span class="t">STATE_LIFTING</span>:
+            <span class="k">case</span> <span class="t">STATE_RESTING</span>:            <span class="c">// falls through: the same for both</span>
+                _workout.pause();          <span class="c">// S3 adds Menus.pushPauseMenu(_workout)</span>
+                <span class="k">break</span>;</code></pre></div><div class="code"><div class="code-bar"><span>Monkey C</span><button class="copy" type="button">Copy</button></div><pre><code>            <span class="k">case</span> <span class="t">STATE_LIFTING</span>:
+                _workout.logSet(<span class="n">8</span>, <span class="n">20.0</span>);   <span class="c">// S3: SetPicker.push(_workout)</span>
+                <span class="t">WatchUi</span>.requestUpdate();
+                <span class="k">return</span> <span class="k">true</span>;
+            <span class="c">// … STATE_RESTING as in 9.6 …</span>
+            <span class="k">case</span> <span class="t">STATE_PAUSED</span>:
+                _workout.save();            <span class="c">// S3: Menus.pushPauseMenu(_workout)</span>
+                <span class="t">WatchUi</span>.requestUpdate();
+                <span class="k">return</span> <span class="k">true</span>;</code></pre></div><p>The view uses a small <code>source/Format.mc</code> that the guide copies from the companion repo:</p><div class="code"><div class="code-bar"><span>Monkey C</span><button class="copy" type="button">Copy</button></div><pre><code><span class="k">import</span> <span class="t">Toybox</span>.<span class="t">Lang</span>;
+<span class="k">import</span> <span class="t">Toybox</span>.<span class="t">WatchUi</span>;
+
+<span class="c">//! Text helpers shared by every screen.</span>
+<span class="k">module</span> <span class="t">Format</span> {
+
+    <span class="c">//! A string resource, loaded.</span>
+    <span class="k">function</span> text(id <span class="k">as</span> <span class="t">ResourceId</span>) <span class="k">as</span> <span class="t">String</span> {
+        <span class="k">return</span> <span class="t">WatchUi</span>.loadResource(id) <span class="k">as</span> <span class="t">String</span>;
+    }
+
+    <span class="c">//! 65 -&gt; "1:05". Negative values show as 0:00.</span>
+    <span class="k">function</span> clock(seconds <span class="k">as</span> <span class="t">Number</span>) <span class="k">as</span> <span class="t">String</span> {
+        <span class="k">if</span> (seconds &lt; <span class="n">0</span>) {
+            seconds = <span class="n">0</span>;
+        }
+        <span class="k">return</span> (seconds / <span class="n">60</span>).format(<span class="s">"%d"</span>) + <span class="s">":"</span> + (seconds % <span class="n">60</span>).format(<span class="s">"%02d"</span>);
+    }
+
+    <span class="c">//! A short message, on watches that have toasts.</span>
+    <span class="k">function</span> toast(message <span class="k">as</span> <span class="t">String</span>) <span class="k">as</span> <span class="t">Void</span> {
+        <span class="k">if</span> (<span class="t">WatchUi</span> <span class="k">has</span> <span class="a">:showToast</span>) {
+            <span class="t">WatchUi</span>.showToast(message, <span class="k">null</span>);
+        }
+    }
+}</code></pre></div><p>and these strings (word them as you like; the ids are the ones 9.5 uses):</p><div class="code"><div class="code-bar"><span>XML</span><button class="copy" type="button">Copy</button></div><pre><code>    <span class="x">&lt;string</span> <span class="v">id</span>=<span class="s">"ChangeHint"</span><span class="x">&gt;</span>UP/DOWN: exercise<span class="x">&lt;/string</span><span class="x">&gt;</span>
+    <span class="x">&lt;string</span> <span class="v">id</span>=<span class="s">"ReadyHint"</span><span class="x">&gt;</span>START to begin<span class="x">&lt;/string</span><span class="x">&gt;</span>
+    <span class="x">&lt;string</span> <span class="v">id</span>=<span class="s">"SetLabel"</span><span class="x">&gt;</span>SET $1$<span class="x">&lt;/string</span><span class="x">&gt;</span>
+    <span class="x">&lt;string</span> <span class="v">id</span>=<span class="s">"LiftHint"</span><span class="x">&gt;</span>BACK when the set is done<span class="x">&lt;/string</span><span class="x">&gt;</span>
+    <span class="x">&lt;string</span> <span class="v">id</span>=<span class="s">"RestLabel"</span><span class="x">&gt;</span>REST<span class="x">&lt;/string</span><span class="x">&gt;</span>
+    <span class="x">&lt;string</span> <span class="v">id</span>=<span class="s">"NextLabel"</span><span class="x">&gt;</span>Next: $1$, set $2$<span class="x">&lt;/string</span><span class="x">&gt;</span>
+    <span class="x">&lt;string</span> <span class="v">id</span>=<span class="s">"PausedLabel"</span><span class="x">&gt;</span>PAUSED<span class="x">&lt;/string</span><span class="x">&gt;</span>
+    <span class="x">&lt;string</span> <span class="v">id</span>=<span class="s">"PausedHint"</span><span class="x">&gt;</span>START to resume<span class="x">&lt;/string</span><span class="x">&gt;</span>
+    <span class="x">&lt;string</span> <span class="v">id</span>=<span class="s">"SavedLabel"</span><span class="x">&gt;</span>SAVED<span class="x">&lt;/string</span><span class="x">&gt;</span>
+    <span class="x">&lt;string</span> <span class="v">id</span>=<span class="s">"DiscardedLabel"</span><span class="x">&gt;</span>DISCARDED<span class="x">&lt;/string</span><span class="x">&gt;</span>
+    <span class="x">&lt;string</span> <span class="v">id</span>=<span class="s">"DoneHint"</span><span class="x">&gt;</span>START for a new workout<span class="x">&lt;/string</span><span class="x">&gt;</span>
+    <span class="x">&lt;string</span> <span class="v">id</span>=<span class="s">"TotalsLabel"</span><span class="x">&gt;</span>$1$ sets · $2$ $3$<span class="x">&lt;/string</span><span class="x">&gt;</span></code></pre></div></div></section><section class="sec l3" id="sec-s3-menus-the-set-picker-and-the-confirmation"><div class="head"><button class="fold" type="button" aria-expanded="true" aria-label="Fold this section"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 6l4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h3 id="s3-menus-the-set-picker-and-the-confirmation" class="ht">S3: Menus, the set picker and the confirmation</h3><a class="anchor" href="#s3-menus-the-set-picker-and-the-confirmation" aria-label="Link to this section">#</a></div><div class="body"><p><strong>What a good solution has:</strong> the exercise menu pops twice (itself and the main menu); the pause menu pops itself before pushing the confirmation; the confirmation's delegate only changes state; the picker's factories return indexes, and the picker delegate pops in both <code>onAccept()</code> and <code>onCancel()</code>.</p><p><strong>The guide's code:</strong> <a href="guide.html#97-menus-menusmc">9.7 Menus: Menus.mc</a> and <a href="guide.html#98-numbers-pickersmc">9.8 Numbers: Pickers.mc</a>. The delegate goes back to 9.6 exactly, with <code>onMenu()</code> and the three real calls in place of S2's placeholders.</p></div></section><section class="sec l3" id="sec-s4-settings-units-rest-time-and-sounds"><div class="head"><button class="fold" type="button" aria-expanded="true" aria-label="Fold this section"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 6l4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h3 id="s4-settings-units-rest-time-and-sounds" class="ht">S4: Settings: units, rest time and sounds</h3><a class="anchor" href="#s4-settings-units-rest-time-and-sounds" aria-label="Link to this section">#</a></div><div class="body"><p><strong>What a good solution has:</strong> every key as a constant; one module that reads Properties into variables and converts at the edges; <code>instanceof</code> checks that fall back to defaults; <code>formatLoad()</code> rounding before it decides on a decimal; a test for 100 lb.</p><p><strong>The guide's code:</strong> the XML in <a href="guide.html#102-declaring-settings">10.2</a>, <code>Keys.mc</code> in <a href="guide.html#103-keysmc">10.3</a>, <code>Settings.mc</code> in <a href="guide.html#104-settingsmc">10.4</a>, and from <a href="guide.html#107-wiring-it-in">10.7 Wiring it in</a>: the app's <code>onSettingsChanged()</code>, the Settings menu and its delegate, the rest-time picker and the kg conversion in <code>SetPickerDelegate.onAccept()</code>. The conversion tests are in <a href="guide.html#108-unit-tests-for-the-logic">10.8</a>. The guide does S4 and S5 together, so leave out the parts that touch <code>Store</code> until S5.</p></div></section><section class="sec l3" id="sec-s5-storage-with-a-version-number"><div class="head"><button class="fold" type="button" aria-expanded="true" aria-label="Fold this section"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 6l4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h3 id="s5-storage-with-a-version-number" class="ht">S5: Storage with a version number</h3><a class="anchor" href="#s5-storage-with-a-version-number" aria-label="Link to this section">#</a></div><div class="body"><p><strong>What a good solution has:</strong> a schema number in Storage; a <code>migrate()</code> that runs in <code>getInitialView()</code> before anything reads Storage and upgrades step by step; a pure <code>upgradeEntry()</code> the test can call; the history capped with <code>slice()</code>; values from Storage checked with <code>instanceof</code> before use.</p><p><strong>The guide's code:</strong> version 1 in <a href="guide.html#105-storage-version-1">10.5</a>, version 2 and the migration in <a href="guide.html#106-changing-your-mind-versions-and-migrations">10.6</a>, the rest of <a href="guide.html#107-wiring-it-in">10.7 Wiring it in</a> (<code>Workout.save()</code>, <code>rememberSet()</code>, the last-set line, the picker defaults, History), and the migration test in <a href="guide.html#108-unit-tests-for-the-logic">10.8</a>.</p></div></section><section class="sec l3" id="sec-s6-time-heart-rate-and-alerts"><div class="head"><button class="fold" type="button" aria-expanded="true" aria-label="Fold this section"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 6l4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h3 id="s6-time-heart-rate-and-alerts" class="ht">S6: Time, heart rate and alerts</h3><a class="anchor" href="#s6-time-heart-rate-and-alerts" aria-label="Link to this section">#</a></div><div class="body"><p><strong>What a good solution has:</strong> the timer started once in the model; set start and rest end kept as <code>System.getTimer()</code> values; <code>resume()</code> moving both on by the length of the pause; the rest-over check in the model's tick, not the view; alerts behind <code>has</code> checks and both settings; <code>enableSensorEvents(null)</code> when the app stops.</p><p><strong>The guide's code:</strong> <code>Alerts.mc</code> in <a href="guide.html#115-capstone-step-3-alertsmc">11.5</a>, the timed <code>Workout.mc</code> in <a href="guide.html#116-capstone-step-3-the-timed-workout">11.6</a>, and the screens and the <code>Sensor</code> permission in <a href="guide.html#117-capstone-step-3-the-screens">11.7</a>.</p></div></section><section class="sec l3" id="sec-s7-record-a-real-activity"><div class="head"><button class="fold" type="button" aria-expanded="true" aria-label="Fold this section"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 6l4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h3 id="s7-record-a-real-activity" class="ht">S7: Record a real activity</h3><a class="anchor" href="#s7-record-a-real-activity" aria-label="Link to this section">#</a></div><div class="body"><p><strong>What a good solution has:</strong> a <code>Recording</code> class whose members are all set in <code>initialize()</code>; set and rest laps in turn, with the lap fields zeroed after each set lap; a new <code>Recording</code> per workout; <code>saveIfActive()</code> called from the app's <code>onStop()</code>.</p><p><strong>The guide's code:</strong> <a href="guide.html#123-recordingmc">12.3 Recording.mc</a>, <a href="guide.html#124-wiring-it-into-workout">12.4 Wiring it into Workout</a>, <a href="guide.html#125-when-the-app-closes-mid-workout">12.5 When the app closes mid-workout</a> and the XML and permissions in <a href="guide.html#126-the-fit-contributions-resource">12.6</a>.</p></div></section><section class="sec l3" id="sec-s8-a-glance-and-send-last-workout"><div class="head"><button class="fold" type="button" aria-expanded="true" aria-label="Fold this section"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 6l4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h3 id="s8-a-glance-and-send-last-workout" class="ht">S8: A glance, and "Send last workout"</h3><a class="anchor" href="#s8-a-glance-and-send-last-workout" aria-label="Link to this section">#</a></div><div class="body"><p><strong>What a good solution has:</strong> a <code>GlanceView</code> that never calls <code>View.onUpdate()</code>; <code>(:glance)</code> on the glance and on everything it reads (<code>Store</code>, <code>Settings</code>), <code>(:background)</code> on <code>Keys</code>; glance strings with <code>scope="glance"</code>; an exporter that checks <code>phoneConnected</code> first and whose callback accepts <code>Object or Null</code>.</p><p><strong>The guide's code:</strong> <a href="guide.html#132-the-glance">13.2 The glance</a> and <a href="guide.html#133-web-requests">13.3 Web requests</a>.</p></div></section><section class="sec l3" id="sec-s9-a-plan-note-from-the-background"><div class="head"><button class="fold" type="button" aria-expanded="true" aria-label="Fold this section"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 6l4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h3 id="s9-a-plan-note-from-the-background" class="ht">S9: A plan note from the background</h3><a class="anchor" href="#s9-a-plan-note-from-the-background" aria-label="Link to this section">#</a></div><div class="body"><p><strong>What a good solution has:</strong> a <code>(:background)</code> service that only fetches and calls <code>Background.exit()</code>; scheduling in <code>getInitialView()</code>, so only the app schedules; <code>onBackgroundData()</code> storing the note in whichever process gets it; the app class <code>(:background)</code>, with <code>_workout</code> typed <code>Object?</code> and the scope check turned off only on the functions that run in the app alone.</p><p><strong>The guide's code:</strong> <a href="guide.html#134-a-background-service">13.4 A background service</a>. <a href="guide.html#136-the-finished-capstone">13.6 The finished capstone</a> is the full check, and your project should now match the companion repo's <code>setlog/</code>.</p></div></section><section class="sec l3" id="sec-s10-test-profile-and-publish"><div class="head"><button class="fold" type="button" aria-expanded="true" aria-label="Fold this section"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 6l4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h3 id="s10-test-profile-and-publish" class="ht">S10: Test, profile and publish</h3><a class="anchor" href="#s10-test-profile-and-publish" aria-label="Link to this section">#</a></div><div class="body"><p><strong>What a good solution has:</strong> a test per transition, named after the rule it checks; memory figures written down per process; device differences handled with <code>has</code> and jungle files; a beta that came from the store, not a sideload.</p><p><strong>The guide's answers:</strong> the exercises and their solutions in <a href="guide.html#solutions-to-146">Solutions to 14.6</a>, <a href="guide.html#solutions-to-158">Solutions to 15.8</a> and <a href="guide.html#solutions-to-169">Solutions to 16.9</a>, and <a href="guide.html#165-exporting">16.5 Exporting</a> and <a href="guide.html#166-the-connect-iq-store">16.6 The Connect IQ Store</a> for the upload.</p></div></section></div></section></main></div>
+<footer class="foot">Exported from the Garmin Apps project docs on 9 December 2026. Ticked checks and folded sections are remembered in this browser only.</footer>
+<script src="assets/site.js"></script>
+</body>
+</html>
