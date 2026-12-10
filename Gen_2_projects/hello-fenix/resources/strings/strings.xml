@@ -1,4 +1,5 @@
 <strings xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://developer.garmin.com/downloads/connect-iq/resources.xsd">
     <string id="AppName">hello-fenix</string>
-    <string id="Grettings">hello-fenix user</string>
+    <string id="Grettings">First app!</string>
+    <string id="Count">0</string>
 </strings>

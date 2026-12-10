@@ -1,4 +1,12 @@
 <layout id="MainLayout" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://developer.garmin.com/downloads/connect-iq/resources.xsd">
-    <label x="center" y="20" text="@Strings.Grettings" color="Graphics.COLOR_WHITE" justification="Graphics.TEXT_JUSTIFY_CENTER" />
-    <bitmap id="id_monkey" x="center" y="30" filename="../drawables/monkey.png" />
+    <label  id="GreetingLabel" x="center" y="10%"
+            font="Graphics.FONT_MEDIUM" color="Graphics.COLOR_WHITE"
+            justification="Graphics.TEXT_JUSTIFY_CENTER|Graphics.TEXT_JUSTIFY_VCENTER"
+            text="@Strings.Grettings"/>
+    
+    <label  id="CountLabel" x="center" y="50%"
+            font="Graphics.FONT_MEDIUM" color="Graphics.COLOR_GREEN"
+            justification="Graphics.TEXT_JUSTIFY_CENTER|Graphics.TEXT_JUSTIFY_VCENTER"
+            text="0"/>
+    
 </layout>
